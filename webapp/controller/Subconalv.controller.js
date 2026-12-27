@@ -6,8 +6,9 @@ sap.ui.define([
     "../custom/Input",
     "com/bosch/rb1m/sd/sd_subcontr/model/models",
     "com/bosch/rb1m/sd/sd_subcontr/util/TablePersoHelper",
-    "sap/m/MessageBox"
-], function (JSONModel, BaseController, sapUiCoreLib, Formatter, CustomInput, Models, TablePersoHelper, MessageBox) {
+    "sap/m/MessageBox",
+    "com/bosch/rb1m/sd/sd_subcontr/util/RowRules"
+], function (JSONModel, BaseController, sapUiCoreLib, Formatter, CustomInput, Models, TablePersoHelper, MessageBox, RowRules) {
     "use strict";
 
     var ValueState = sapUiCoreLib.ValueState;
@@ -29,7 +30,8 @@ sap.ui.define([
             this._oUIDynamicTable.bindRows("subconModel>/ItemsSet");
             this.getRouter().getRoute("Subconalv").attachMatched(this.onRouteMatched, this);
             this._oUIDynamicTable.attachEvent("rowsUpdated", this.onRowsUpdated, this);
-            await this._initPersonalization();           
+            this._initColumnConfig();
+            this._pPersonalization = this._initPersonalization();
            // await this._loadVariants();
             this._getLoggedInUser(); 
         },
@@ -55,9 +57,7 @@ sap.ui.define([
                 FieldsSetInlineCount: [],
                 upDateError: false,
                 isChanged: false,
-                bDisplayEnable: false,
-                itemsChangedError: [],
-                isErrDelQty: false
+                bDisplayEnable: false
             });
             this.setModel(oSubconModel, "subconModel");
 
@@ -90,13 +90,15 @@ sap.ui.define([
             if (sPreviousHash !== undefined) {
                 window.history.go(-1);
             } else {
-                this.getOwnerComponent().getRouter().navTo("TargetMain", {}, true);
+                this.getOwnerComponent().getRouter().navTo("RouteMain", {}, true);
             }
         },
 
         onLoadData: function (oFilterData) {
             var oSubconModel = this.getModel("subconModel");
-            oSubconModel.setProperty("/itemsChangedError", []);
+            // Both need a selected row, see onRowSelectionChange
+            oSubconModel.setProperty("/createEnable", false);
+            oSubconModel.setProperty("/bDisplayEnable", false);
             oSubconModel.setProperty("/deepDynamicTable", []);
             oSubconModel.setProperty("/ItemsSet", []);
 
@@ -111,12 +113,10 @@ sap.ui.define([
                     oSubconModel.setProperty("/deepDynamicTable", oDeepTableData);
 
                     if (oData._ItemsNav.length > 0) {
-                        oSubconModel.setProperty("/bDisplayEnable", true);
                         this.fnBuildDynamicTableData(oDeepTableData);
                         this._fnWarnIfLimitReached(oDeepTableData);
                     } else {
                         this.fnBuildDynamicTableData(oDeepTableData);
-                        oSubconModel.setProperty("/bDisplayEnable", false);
                         var sErrorMsg = this.getResourceBundle().getText("dialog.error.nodata.found");
                         this._fnHandleErrorExe(sErrorMsg);
                     }
@@ -193,6 +193,7 @@ sap.ui.define([
 
         fnBuildDynamicTableData: async function (oData) {
             if (oData.Header.length === 0) {
+                this._aAllRows = [];
                 this.getModel("subconModel").setProperty("/ItemsSet", []);
                 return;
             }
@@ -210,6 +211,7 @@ sap.ui.define([
 
             var oTableConfig = { headerDetails: aHeaders, rowDetails: aFilteredItems };
             var aGeneratedDataSet = this._fnGenerateDataSet(oData);
+            this._aAllRows = aGeneratedDataSet;
             this.getModel("subconModel").setProperty("/ItemsSet", aGeneratedDataSet);
 
             this._oUIDynamicTable.setRowMode(sap.ui.table.rowmodes.Type.Auto);
@@ -725,20 +727,13 @@ sap.ui.define([
                                                     return !!bEditDel;
                                                 }
                                             },
-                                            liveChange: function (oEvent) {
-                                                debugger;
-                                                this._fnValidateNumber(oEvent);
-                                                if( oEvent.getSource().getValueState() != sap.ui.core.ValueState.Error){
-                                                     this._fnCheckQty(oEvent);
-                                                }
-                                               
-                                            }.bind(this),
-                                            submit: function (oEvent) { 
-                                                this._fnValidateNumber(oEvent);
-                                                 if( oEvent.getSource().getValueState() != sap.ui.core.ValueState.Error){
-                                                     this._fnCheckQty(oEvent);
-                                                }
-                                            }.bind(this),
+                                            valueState: {
+                                                path: "subconModel>QtyError",
+                                                formatter: function (sError) { return sError ? ValueState.Error : ValueState.None; }
+                                            },
+                                            valueStateText: "{subconModel>QtyError}",
+                                            liveChange: this._onQtyChange.bind(this),
+                                            submit: this._onQtyChange.bind(this),
                                             maxLength: 20,
                                             inputColorMode: { normal: "#f7f7f7", edit: "#ffffff", fixed: "#e8eff6", assembly: "#F9EFDB", noneEdit: "#a9b4be" }
                                         })
@@ -771,7 +766,7 @@ sap.ui.define([
         /* Table Personalization / Variant Methods                     */
         /* =========================================================== */
 
-        initPersonalization: function () {
+        _initColumnConfig: function () {
             this._aColumnConfig = [
                 { key: "TRAFF_LGT", label: "Traffic Light", visible: true, order: 1, width: "3rem", selected: true },
                 { key: "SUPP_NO", label: "Supplier Number", visible: true, order: 2, width: "5rem", selected: true },
@@ -791,82 +786,26 @@ sap.ui.define([
                 { key: "DEMAND", label: "Demand", visible: true, order: 15, width: "5rem", selected: true },
                 { key: "SHIP_TO", label: "Ship To Party", visible: true, order: 16, width: "7rem", selected: true }
             ];
-            //var oMainService = this.getOwnerComponent().getModel("mainService");
-            var oTable = this._oUIDynamicTable;
-            var self = this;
-
-            // --- CREATE A UNIFIED PERSONALIZATION PROVIDER ---
-            var oUnifiedProvider = {
-                // 1. The Dialog calls this to read the current layout structure
-                getPersData: function () {
-                    var oDeferred = new jQuery.Deferred();
-                    const oViewModel = self.getView().getModel("view");
-                    const aVariants = oViewModel.getProperty("/variants") || [];
-                    const sSelectedKey = oViewModel.getProperty("/selectedKey");
-
-                    // Find active variant profile
-                    var oActiveVariant = aVariants.find(function (v) { return v.key === sSelectedKey; });
-
-                    if (oActiveVariant && oActiveVariant.state && oActiveVariant.state.Columns) {
-                        // Return columns data formatted natively for the dialog structure
-                        oDeferred.resolve({
-                            aColumns: oActiveVariant.state.Columns
-                        });
-                    } else {
-                        // Fallback to default setup if no custom variant is selected
-                        oDeferred.resolve({
-                            aColumns: self._aColumnConfig.map(function (c) {
-                                return { id: c.key, order: c.order, visible: c.visible };
-                            })
-                        });
-                    }
-                    return oDeferred.promise();
-                },
-
-                // 2. This prevents the internal dialog from saving independently into standard UI5 local storage
-                setPersData: function (oBundleData) {
-                    var oDeferred = new jQuery.Deferred();
-
-                    // Flag the main control as modified so the user can save it on the main UI screen
-                    if (self._oVM) {
-                        self._oVM.setModified(true);
-                    }
-
-                    oDeferred.resolve();
-                    return oDeferred.promise();
-                }
-            };
-
-            // --- INITIALIZE PERSO HELPER WITH THE UNIFIED PROVIDER ---
-            // Pass our inline provider object directly instead of a standalone service string
-            const oViewModel = self.getView().getModel("view");
-            const aVariants = oViewModel.getProperty("/variants") || [];
-            const sSelectedKey = oViewModel.getProperty("/selectedKey");
-            const oSelected = aVariants.find(item => item.key === sSelectedKey);
-            this._oSubconPersoHelper = new TablePersoHelper(oTable, this._aColumnConfig, oSelected, sSelectedKey);
-
-            // Attach the confirm handler to process runtime filters/sorting logic
-            if (this._oSubconPersoHelper.getController) {
-                this._oSubconPersoHelper.getController().attachConfirm(this.onPersoDialogApplied, this);
-            }
         },
-        onPersoDialogApplied: function () {
-            if (this._oVM) {
-                this._oVM.setModified(true);
-            }
 
-            // Extract values applied from dialog explicitly if parameters are offered
-            var aFilters = oEvent.getParameter("filters") || [];
-            var aSorters = oEvent.getParameter("sorters") || [];
-
-            if (aFilters.length > 0 || aSorters.length > 0) {
-                this.onTablePersoApplyRules(aFilters, aSorters);
+        // Needs the columns of the table, so it runs after each _fnBuildTable
+        initPersonalization: function () {
+            if (!this._oSubconPersoHelper) {
+                this._oSubconPersoHelper = new TablePersoHelper(this._oUIDynamicTable, this._aColumnConfig);
             }
+            this._oSubconPersoHelper.setDefaultsFromTable();
+            this.fnSelectVariantByKey(this.getView().getModel("view").getProperty("/selectedKey"));
         },
         openPersoDialog: function () {
             if (this._oSubconPersoHelper) {
-                this._oSubconPersoHelper.openDialog("column");
+                this._oSubconPersoHelper.openDialog("columnTab");
             }
+        },
+        onColumnMove: function () {
+            this._oVM.setModified(true);
+        },
+        onColumnResize: function () {
+            this._oVM.setModified(true);
         },
 
         _getKey: function (oControl) {
@@ -990,115 +929,28 @@ sap.ui.define([
                 }
             }
         },
-         _fnValidateNumber:function(oEvent)
-        {
-            var sValue = oEvent.getParameter("value");
-            var numberRegex = /^\d+$/;
-            var t = sValue;
-            var oContext = oEvent.getSource().getBindingContext("subconModel");
-            var iIndex = oContext.sPath.split("/")[2];
-            var oRowData = this._oUIDynamicTable.getBinding("rows").getAllCurrentContexts()[iIndex].getObject();
-            var oErrInfo = {};
-            // Validate numbers
-            var a = numberRegex.test(t);
-            if(a === true)
-            {
-                oEvent.getSource().setValue(t);
-                oEvent.getSource().setValueState(ValueState.None);
-                this.getModel("subconModel").setProperty(oContext.sPath + "/SHIP_TO", sValue);
+        /**
+         * Checks a typed delivery quantity. The error is kept in the row, not in the input,
+         * because the table reuses its inputs for other rows. An empty quantity means "do not deliver".
+         */
+        _onQtyChange: function (oEvent) {
+            const oModel = this.getModel("subconModel");
+            const sPath = oEvent.getSource().getBindingContext("subconModel").getPath();
+            const oRowData = oModel.getProperty(sPath);
+            const sValue = oEvent.getParameter("value").trim();
+            const fStock = Formatter.parseQuantity(oRowData["STOCK"]);
+            let sError = "";
 
-                var aErrors = this.getModel("subconModel").getProperty("/itemsChangedError");
-                oErrInfo.index = iIndex;
-                oErrInfo.isErrDelQty = false;
-                oErrInfo.message = "";
-                let bExists = false;
-                aErrors.forEach((err, i) => {
-                    if (err.index === oErrInfo.index) {
-                        bExists = true;
-                        aErrors[i] = oErrInfo;
-                    }
-                });
-
-                if (!bExists) { aErrors.push(oErrInfo); }
-                this.getModel("subconModel").setProperty("/itemsChangedError", aErrors);
-                
+            if (sValue !== "" && !/^\d+$/.test(sValue)) {
+                sError = "Invalid number!";
+            } else if (Number(sValue) > fStock) {
+                sError = this.getResourceBundle().getText("dialog.error.validation.itemDelQty")
+                    .replace(/&1/g, oRowData["COMP_DESCR"]).replace(/&2/g, oRowData["STOCK_SUPP"]).replace(/&3/g, fStock);
             }
-            else{
-                    // oEvent.getSource().setValue("")  ;
-                    oEvent.getSource().setValueState(sap.ui.core.ValueState.Error);
-                    oEvent.getSource().setValueStateText("Invalid number!");
-                    var aErrors = this.getModel("subconModel").getProperty("/itemsChangedError");
-                    oErrInfo.index = iIndex;
-                    oErrInfo.isErrDelQty = true;
-                    oErrInfo.message = "Invalid number!";
-                    let bExists = false;
-                    aErrors.forEach((err, i) => {
-                        if (err.index === oErrInfo.index) {
-                            bExists = true;
-                            aErrors[i] = oErrInfo;
-                        }
-                    });
-                    if (!bExists) { aErrors.push(oErrInfo); }
-                    this.getModel("subconModel").setProperty("/itemsChangedError", aErrors);
-                }             
-         } , 
-        _fnCheckQty: function (oEvent) {
-            var sValue = oEvent.getParameter("value");
-            if (sValue && sValue.length > 0) {
-                let oContext = oEvent.getSource().getBindingContext("subconModel");
-                //let oContext = oEvent.getSource().getParent().getRowBindingContext();
-                let iIndex = oContext.sPath.split("/")[2];
-                let oRowData = this._oUIDynamicTable.getBinding("rows").getAllCurrentContexts()[iIndex].getObject();
-
-                let fInputQty = parseFloat(sValue);
-                let fStock = parseFloat(oRowData["STOCK"]);
-                let fMaxAllowed = fStock + 0;
-                let oErrInfo = {};
-
-                if (fInputQty > fMaxAllowed) {
-                    oEvent.getSource().setValueState(ValueState.Error);
-                    let sDescr = oRowData["COMP_DESCR"];
-                    let sStockSupp = oRowData["STOCK_SUPP"];
-                    let sValMsg = this.getModel("i18n").getProperty("dialog.error.validation.itemDelQty");
-
-                    sValMsg = sValMsg.replace(/&1/g, sDescr).replace(/&2/g, sStockSupp).replace(/&3/g, fMaxAllowed);
-                    oEvent.getSource().setValueStateText(sValMsg);
-
-                    var aErrors = this.getModel("subconModel").getProperty("/itemsChangedError");
-                    oErrInfo.index = iIndex;
-                    oErrInfo.isErrDelQty = true;
-                    oErrInfo.message = sValMsg;
-
-                    let bExists = false;
-                    aErrors.forEach((err, i) => {
-                        if (err.index === oErrInfo.index) {
-                            bExists = true;
-                            aErrors[i] = oErrInfo;
-                        }
-                    });
-
-                    if (!bExists) { aErrors.push(oErrInfo); }
-                    this.getModel("subconModel").setProperty("/itemsChangedError", aErrors);
-                } else {
-                    oEvent.getSource().setValueState(ValueState.None);
-                    this.getModel("subconModel").setProperty(oContext.sPath + "/SHIP_TO", sValue);
-
-                    var aErrors = this.getModel("subconModel").getProperty("/itemsChangedError");
-                    oErrInfo.index = iIndex;
-                    oErrInfo.isErrDelQty = false;
-                    oErrInfo.message = "";
-                    let bExists = false;
-                    aErrors.forEach((err, i) => {
-                        if (err.index === oErrInfo.index) {
-                            bExists = true;
-                            aErrors[i] = oErrInfo;
-                        }
-                    });
-
-                    if (!bExists) { aErrors.push(oErrInfo); }
-                    this.getModel("subconModel").setProperty("/itemsChangedError", aErrors);
-                }
+            if (!sError) {
+                oModel.setProperty(sPath + "/SHIP_TO", sValue);
             }
+            oModel.setProperty(sPath + "/QtyError", sError);
         },
 
         /* =========================================================== */
@@ -1198,37 +1050,18 @@ sap.ui.define([
             var oPayload = this.fnBuildDeepentity();
             var aSelectedIndices = this._oUIDynamicTable.getSelectedIndices();
             var aItemsSet = this.getModel("subconModel").getProperty("/ItemsSet");
-            var aErrors = this.getModel("subconModel").getProperty("/itemsChangedError");
-
-            let bHasErrors = false;
             let sErrorMsg = "";
-            let aErrorList = [];
 
-            if (aErrors.length > 0) {
-                for (let i = 0; i < aErrors.length; i++) {
-                    if (aErrors[i]["isErrDelQty"] === true) {
-                        bHasErrors = true;
-                        sErrorMsg = this.getResourceBundle().getText("dialog.error.validation.itemDelQty");
-                        let sCompDescr = aItemsSet[aErrors[i]["index"]]["COMP_DESCR"];
-                        let sStockSupp = aItemsSet[aErrors[i]["index"]]["STOCK_SUPP"];
-                        let fStock = parseFloat(aItemsSet[aErrors[i]["index"]]["STOCK"]);
-                        let fTotal = fStock + 0;
-
-                        sErrorMsg = sErrorMsg.replace(/&1/g, sCompDescr).replace(/&2/g, sStockSupp).replace(/&3/g, fTotal);
-                        if(aErrors[i]["message"] != sErrorMsg){
-                            aErrorList.push(aErrors[i]["message"]);
-                        }
-                        else{
-                              aErrorList.push(sErrorMsg);
-                        }
-                      
-                    }
-                }
-                if (bHasErrors === true) {
-                    sErrorMsg = this.getResourceBundle().getText("dialog.error.validation.input.itemDelQty");
-                    this.showMultileLineWarningMessageBox(sErrorMsg, aErrorList, "E");
-                    return;
-                }
+            // Only the quantities of the selected assemblies matter
+            const aSelectedRoots = aSelectedIndices.map(iIndex => aItemsSet[iIndex])
+                .filter(oRow => oRow.IsMain === true).map(oRow => oRow.RootId);
+            const aErrorList = aItemsSet
+                .filter(oRow => oRow.IsMain === false && oRow.QtyError && aSelectedRoots.includes(oRow.ParentId))
+                .map(oRow => oRow.QtyError);
+            if (aErrorList.length > 0) {
+                sErrorMsg = this.getResourceBundle().getText("dialog.error.validation.input.itemDelQty");
+                this.showMultileLineWarningMessageBox(sErrorMsg, aErrorList, "E");
+                return;
             }
 
             var oDeepTable = this.getModel("subconModel").getProperty("/deepDynamicTable");
@@ -1293,6 +1126,11 @@ sap.ui.define([
                     function (oResponse) {
                         this.setBusy(false);
                         let aMessages = oResponse._Message;
+                        if (!aMessages || aMessages.length === 0) {
+                            // Unknown result: neither success nor failure may be claimed
+                            MessageBox.warning(this.getResourceBundle().getText("dialog.warning.create.delivery.noanswer"));
+                            return;
+                        }
                         let sMsgType = aMessages[0].MsgType;
                         let sFinalMsg = "";
 
@@ -1382,6 +1220,16 @@ sap.ui.define([
         /* External Navigations                                        */
         /* =========================================================== */
 
+        /**
+         * Client of the current session: from the URL, or from the cookie that the ABAP server sets at logon.
+         * If neither has it, the parameter is left out and the server decides.
+         */
+        _getClientParam: function () {
+            const sClient = new URLSearchParams(window.location.search).get("sap-client")
+                || (/sap-usercontext=[^;]*sap-client=(\d{3})/.exec(document.cookie) || [])[1];
+            return sClient ? "&sap-client=" + encodeURIComponent(sClient) : "";
+        },
+
         onStockOvr: function () {
             var aSelectedIndices = this._oUIDynamicTable.getSelectedIndices();
             let aContexts = this._oUIDynamicTable.getBinding("rows").getAllCurrentContexts();
@@ -1432,13 +1280,12 @@ sap.ui.define([
             }
             // Standardize material number padding if necessary (e.g., leading zeros for numeric materials)
             const sHost = window.location.origin; // Or retrieve your system base URL
-            const sClient = "011"; // Replace with target client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Construct URL
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=*MM03%20RMMG1-MATNR=${encodeURIComponent(sMaterial)};DYNP_OKCODE=ENTR` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in new browser tab
@@ -1459,13 +1306,12 @@ sap.ui.define([
             }
             // Standardize material number padding if necessary (e.g., leading zeros for numeric materials)
             const sHost = window.location.origin; // Or retrieve your system base URL
-            const sClient = "011"; // Replace with target client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Construct URL
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=*MM03%20RMMG1-MATNR=${encodeURIComponent(sMaterial)};DYNP_OKCODE=ENTR` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in new browser tab
@@ -1510,7 +1356,6 @@ sap.ui.define([
             }
 
             const sHost = window.location.origin; // Gets active server base URL
-            const sClient = "011"; // Replace with target SAP Client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Pad leading zeros for standard 10-digit Delivery numbers
@@ -1519,7 +1364,7 @@ sap.ui.define([
             // Construct full WebGUI URL
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=*VL03N%20LIKP-VBELN=${encodeURIComponent(sFormattedDelivery)};DYNP_NO1ST=1` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in a new browser tab
@@ -1533,7 +1378,6 @@ sap.ui.define([
             }
 
             const sHost = window.location.origin; // Dynamically gets base server URL
-            const sClient = "011"; // Replace with your target SAP Client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Pad leading zeros if it's a 10-digit standard document number
@@ -1542,7 +1386,7 @@ sap.ui.define([
             // Construct WebGUI URL
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=*ME33L%20RM06E-EVRTN=${encodeURIComponent(sFormattedDoc)};DYNP_OKCODE=%2f00` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in a new browser tab
@@ -1555,7 +1399,6 @@ sap.ui.define([
             }
 
             const sHost = window.location.origin; // Dynamically gets active system base URL
-            const sClient = "011"; // Replace with your SAP Client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Pad leading zeros for standard 10-digit Purchase Order numbers
@@ -1564,7 +1407,7 @@ sap.ui.define([
             // Method 1: URL using OLR3_ME2XN helper transaction
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=*OLR3_ME2XN%20OLR3_R3_TS_PDOC-EBELN=${encodeURIComponent(sFormattedPo)};DYNP_OKCODE=DISP` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in a new browser tab
@@ -1589,7 +1432,6 @@ sap.ui.define([
             var oFilterData = this.getOwnerComponent().getModel("filterCondData").getData();            
             sPlant =  oFilterData.Plant || ""; // Optional: Include Plant if available for more specific stock overview
             const sHost = window.location.origin; // Dynamically gets active system base URL
-            const sClient = "011"; // Replace with your SAP Client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Pad leading zeros for standard 18-digit Material numbers (optional based on your backend setup)
@@ -1605,7 +1447,7 @@ sap.ui.define([
 
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=${sTxParam}` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in a new browser tab
@@ -1639,7 +1481,6 @@ sap.ui.define([
             }
 
             const sHost = window.location.origin; // Dynamically gets active system base URL
-            const sClient = "011"; // Replace with your target SAP Client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Clean and pad leading zeros for standard 10-digit document numbers
@@ -1648,7 +1489,7 @@ sap.ui.define([
             // Construct WebGUI URL
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=*ME39%20RM06E-EVRTN=${encodeURIComponent(sFormattedDoc)};DYNP_OKCODE=%2f00&DYNP_NO1ST=1` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in a new browser tab
@@ -1685,7 +1526,6 @@ sap.ui.define([
             }
 
             const sHost = window.location.origin; // Gets active server base URL
-            const sClient = "011"; // Replace with target SAP Client
             const sLanguage = sap.ui.getCore().getConfiguration().getLanguage().toUpperCase();
 
             // Pad leading zeros for standard 10-digit Customer numbers
@@ -1697,7 +1537,7 @@ sap.ui.define([
             // Construct full WebGUI URL
             const sUrl = `${sHost}/sap/bc/gui/sap/its/webgui` +
                 `?~transaction=*VD03%20${sParams}` +
-                `&sap-client=${sClient}` +
+                this._getClientParam() +
                 `&sap-language=${sLanguage}`;
 
             // Open in a new browser tab
@@ -1732,25 +1572,15 @@ sap.ui.define([
         },
 
         _initPersonalization: async function () {
-            const oPersService = await sap.ushell.Container.getServiceAsync("Personalization");
-            this._oPersContainer = await new Promise((fnResolve, fnReject) => {
-                const oConfig = {
-                    keyCategory: oPersService.constants.keyCategory.FIXED_KEY,
-                    writeFrequency: oPersService.constants.writeFrequency.LOW,
-                    clientStorageAllowed: true
-                };
-                //SUBCON_ALV_APP_VARIANTS - sdsubcntr_cockpit_alv
-                oPersService.getPersonalizationContainer("sdsubcntr_cockpit_alv ", oConfig)
-                    .done(fnResolve)
-                    .fail(fnReject);
-            });
+            this._oPersContainer = await this.loadPersContainer("sdsubcntr_cockpit_alv ");
         },
 
         _loadVariants: async function () {
             try {
                 // Fetch variants from backend / service
+                await this._pPersonalization;
                 const oContainer = this._oPersContainer;
-                const aVariants = oContainer.getItemValue("variants") || [];
+                const aVariants = (oContainer && oContainer.getItemValue("variants")) || [];
                 const oViewModel = this.getView().getModel("view");
 
                 oViewModel.setProperty("/variants", aVariants);
@@ -1770,8 +1600,7 @@ sap.ui.define([
                 oViewModel.setProperty("/variants", aVariants);
                 oViewModel.setProperty("/selectedKey", sDefaultKey);
                 this._oVM.setDefaultKey(sDefaultKey);
-                // 4. Apply selected variant state to table
-                this._applyVariantState(sDefaultKey);
+                // The layout itself is applied by the caller, once the columns exist
 
             } catch (oError) {
                 // Fallback gracefully on failure
@@ -1807,34 +1636,8 @@ sap.ui.define([
                 this.getView().getModel("view").setProperty("/selectedKey", "Default");
             }
         },
-        _applyVariantState: function (sVariantKey) {
-            var oViewModel = this.getView().getModel("view");
-            var aVariants = oViewModel.getProperty("/variants") || [];
-            var oVariant = aVariants.find(function (v) { return v.key === sVariantKey; });
-
-            if (oVariant && oVariant.state && oVariant.state.Columns) {
-                var aColumns = oVariant.state.Columns;
-                var oTable = this._oUIDynamicTable;
-
-                aColumns.forEach(function (oColState) {
-                    var oColumn = oTable.getColumns().find(function (col) {
-                        return col.data("p13nKey") === oColState.id;
-                    });
-                    if (oColumn) {
-                        oColumn.setVisible(oColState.visible);
-                    }
-                });
-            }
-        },
         _saveVariantsToPers: async function () {
-            const oContainer = this._oPersContainer;
-            const oViewModel = this.getView().getModel("view");
-            const aVariants = oViewModel.getProperty("/variants");
-
-            oContainer.setItemValue("variants", aVariants);
-            await new Promise((fnResolve, fnReject) => {
-                oContainer.save().done(fnResolve).fail(fnReject);
-            });
+            await this.saveVariants(this._oPersContainer, this.getView().getModel("view").getProperty("/variants"));
         },
         onVariantSave: async function (oEvent) {
             let sName = oEvent.getParameter("name");
@@ -1844,50 +1647,12 @@ sap.ui.define([
             const oViewModel = this.getView().getModel("view");
             const aVariants = oViewModel.getProperty("/variants") || [];
 
-            // 1. Get updated personalization state from TablePersoHelper
-            var aColumnsState = [];
-            var aFiltersState = [];
-            var aSortersState = [];
+            // 1. Get the layout as it is on the screen
+            const oCompleteLayoutPayload = this._oSubconPersoHelper ? this._oSubconPersoHelper.getLayout() : undefined;
 
-            if (this._oSubconPersoHelper && typeof this._oSubconPersoHelper.getStateModel === "function") {
-                const oPersoStateModel = this._oSubconPersoHelper.getStateModel();
-                const aPersoColumns = oPersoStateModel.getProperty("/columns") || [];
-
-                // Map columns from helper state
-                aColumnsState = aPersoColumns.map(function (oCol, iIndex) {
-                    return {
-                        key: oCol.key || oCol.id,
-                        id: oCol.key || oCol.id,
-                        visible: oCol.visible,
-                        index: oCol.order !== undefined ? oCol.order : iIndex,
-                        width: oCol.width || "5rem"
-                    };
-                });
-
-                aFiltersState = oPersoStateModel.getProperty("/filter") || [];
-                aSortersState = oPersoStateModel.getProperty("/sort") || [];
-            } else {
-                // Fallback to reading directly from UI Table standard columns
-                aColumnsState = this._oUIDynamicTable.getColumns().map(function (oCol, iIndex) {
-                    return {
-                        key: oCol.data("p13nKey"),
-                        id: oCol.data("p13nKey"),
-                        visible: oCol.getVisible(),
-                        index: iIndex
-                    };
-                });
+            if (_deFault) {
+                aVariants.forEach(oVariant => { oVariant.isDefault = false; });
             }
-
-            // 2. Build layout payload matching the expected format
-            var oCompleteLayoutPayload = {
-                Columns: aColumnsState,
-                Filters: aFiltersState,
-                Sorters: aSortersState,
-                // Also map to array properties (aColumns, aFilters, aSorters) for full compatibility
-                aColumns: aColumnsState,
-                aFilters: aFiltersState,
-                aSorters: aSortersState
-            };
 
             // 3. Construct new variant object
             let oNewVariant = {
@@ -1918,17 +1683,6 @@ sap.ui.define([
             await this._saveVariantsToPers();
             // 5. Select newly saved variant on main screen
             this.fnSelectVariantByKey(this._sKey);
-
-            // 6. Synchronize layout back down to TablePersoHelper instance
-            if (this._oSubconPersoHelper) {
-                // if (typeof this._oSubconPersoHelper.fetchVariantsFromBackend === "function") {
-                //     this._oSubconPersoHelper.fetchVariantsFromBackend();
-                // }
-                if (typeof this._oSubconPersoHelper.setPersonalizationData === "function") {
-                    this._oSubconPersoHelper.setPersonalizationData(oCompleteLayoutPayload);
-                }
-            }
-            this._oVM.setModified(false);
         },
         onVariantSave_backup: async function (oEvent) {
             let sName = oEvent.getParameter("name");
@@ -1994,11 +1748,6 @@ sap.ui.define([
                 this._applyVariant(oSelected);
                 this._oVM.setModified(false);
                 oViewModel.setProperty("/selectedKey", sKey);
-
-                // Force the Table Settings Dialog to reread the shared getPersData structure
-                if (this._oSubconPersoHelper && this._oSubconPersoHelper.getController) {
-                    this._oSubconPersoHelper.getController().refresh();
-                }
             }
         },
 
@@ -2045,250 +1794,25 @@ sap.ui.define([
             oViewModel.setProperty("/variants", aVariants);
             await this._saveVariantsToPers();
             await this._loadVariants();
+            this.fnSelectVariantByKey(oViewModel.getProperty("/selectedKey"));
         },
 
+        // "Standard" has no state: it brings back the layout that the table was built with
         _applyVariant: function (oVariant) {
-            this._oVM.setModified(true);
-            if (!oVariant || !oVariant.state) { return; }
-
-            var oTable = this._oUIDynamicTable;
-            var oState = oVariant.state;
-
-            // 1. --- APPLY THE VISIBILITY AND ORDER STATE TO THE UI COLUMNS ---
-            if (oState.Columns && Array.isArray(oState.Columns)) {
-                oTable.getColumns().forEach(function (oCol) {
-                    oCol.setVisible(false);
-                });
-
-                oState.Columns.forEach(function (oStateCol, iIndex) {
-                    const oTargetColumn = oTable.getColumns().find(oCol => oCol.data("p13nKey") === oStateCol.key);
-                    var aHiddenKeys = ["IsMain", "RootId", "ParentId", "MainIndex", "HeaderIndex", "ItemsIndex", "EditDelQty"];
-
-                    if (oTargetColumn) {
-                        if (aHiddenKeys.includes(oStateCol.key)) {
-                            oTargetColumn.setVisible(false);
-                        } else {
-                            oTargetColumn.setVisible(oStateCol.visible !== false);
-                        }
-                        oTable.removeColumn(oTargetColumn);
-                        oTable.insertColumn(oTargetColumn, iIndex);
-                    }
-                });
-            }
-
-            // 2. --- APPLY FILTERS & SORTERS TO THE ENGINE LOGIC ---
-            // If your working personalization rules engine filters/sorts the items array:
-            this.onTablePersoApplyRules(oState.Filters || [], oState.Sorters || []);
-
-            // 3. --- FORCE SYNCHRONIZATION WITH THE PERSO DIALOG ENGINE ---
-            // This tells your helper engine to absorb the new state so the internal dialog reflects it
             if (this._oSubconPersoHelper) {
-                // Construct standard personalization bundles for the dialog data provider
-                var oPersoData = {
-                    Columns: oState.Columns || [],
-                    Filters: oState.Filters || [],
-                    Sorters: oState.Sorters || [],
-                    aColumns: oState.Columns || [],
-                    aFilters: oState.Filters || [],
-                    aSorters: oState.Sorters || [],
-                };
-
-                // Push state directly down to the helper's internal personalization manager 
-                // Push state directly down to the helper's internal personalization manager 
-               // debugger;
-                if (this._oSubconPersoHelper && typeof this._oSubconPersoHelper.setPersonalizationData === "function") {
-
-                    this._oSubconPersoHelper.setPersonalizationData(oPersoData);
-                }
+                this._oSubconPersoHelper.setLayout(oVariant.state);
             }
-            
         },
 
         /* =========================================================== */
         /* Table Internal Personalization Rules Engine                 */
         /* =========================================================== */
 
-      
         onTablePersoApplyRules: function (aFilters, aSorters) {
             this._oVM.setModified(true);
-            var oSubconModel = this.getModel("subconModel");
-            var oDeepTable = oSubconModel.getProperty("/deepDynamicTable");
-            if (!oDeepTable || !oDeepTable.Items) { return; }
-
-            var aItemsCopy = JSON.parse(JSON.stringify(oDeepTable.Items));
-            var aSubItemsRaw = oDeepTable.SubItems || [];
-
-            // --- ELIMINATE LABEL HEADERS / DUMMY ROWS ---
-            // Filter out the static text label rows (e.g., where RootId or ParentId indicates a sub-header row)
-            var aSubItemsCopy = JSON.parse(JSON.stringify(
-                aSubItemsRaw.filter(function (oSub) {
-                    // Adjust this condition if your sub-header uses a different property (e.g., oSub.RootId !== "99")
-                    return String(oSub.RootId) !== "99" && String(oSub.ParentId) !== "99";
-                })
-            ));
-
-            var aFilteredItems = aItemsCopy;
-            var aFilteredSubItems = aSubItemsCopy;
-
-            // 1. Filtering Logic
-            var bHasFilters = aFilters && aFilters.some(function (f) {
-                return (f.value1 !== undefined && f.value1 !== null && f.value1 !== "") || (f.values && f.values.length > 0);
-            });
-
-            if (bHasFilters) {
-                aFilteredItems = aItemsCopy.filter(function (oItem) {
-                    var aChildren = aSubItemsCopy.filter(function (oSub) {
-                        return String(oSub.ParentId) === String(oItem.RootId);
-                    });
-                    var bMainMatches = this._evalPersoRowMatches(oItem, aFilters);
-                    var bSubMatches = aChildren.some(function (oSub) {
-                        return this._evalPersoRowMatches(oSub, aFilters);
-                    }.bind(this));
-                    return bMainMatches || bSubMatches;
-                }.bind(this));
-
-                var aValidRootIds = aFilteredItems.map(function (oItem) { return String(oItem.RootId); });
-                aFilteredSubItems = aSubItemsCopy.filter(function (oSub) {
-                    return aValidRootIds.indexOf(String(oSub.ParentId)) !== -1;
-                });
-            }
-
-            // 2. Sorting Logic
-            if (aSorters && aSorters.length > 0) {
-                var oSorterConfig = aSorters[0];
-                var sSortKey = oSorterConfig.key;
-                var sActualPath = sSortKey;
-                var bDescending = oSorterConfig.descending === true || oSorterConfig.descending === "true";
-                var oTableInstance = this._oUIDynamicTable || this.byId("tblsubcon");
-                var aColumns = oTableInstance ? oTableInstance.getColumns() : [];
-
-                var oTargetCol = aColumns.find(function (oCol) {
-                    return oCol.data("p13nKey") === sSortKey;
-                });
-
-                if (oTargetCol) {
-                    var iColIndex = aColumns.indexOf(oTargetCol);
-                    sActualPath = "Col" + (iColIndex + 1);
-                }
-
-                // --- Core Sort Comparator ---
-                var fnCompareValues = function (oLeft, oRight) {
-                    var vLeftVal = oLeft[sActualPath];
-                    var vRightVal = oRight[sActualPath];
-
-                    if (vLeftVal === undefined || vLeftVal === null) { vLeftVal = ""; }
-                    if (vRightVal === undefined || vRightVal === null) { vRightVal = ""; }
-
-                    var sLeftStr = String(vLeftVal).trim();
-                    var sRightStr = String(vRightVal).trim();
-
-                    // Strip commas for valid numeric parsing ("1,000" -> "1000")
-                    var sLeftClean = sLeftStr.replace(/,/g, "");
-                    var sRightClean = sRightStr.replace(/,/g, "");
-
-                    var nLeft = Number(sLeftClean);
-                    var nRight = Number(sRightClean);
-
-                    var bLeftIsNum = sLeftClean !== "" && !isNaN(nLeft);
-                    var bRightIsNum = sRightClean !== "" && !isNaN(nRight);
-
-                    if (bLeftIsNum && bRightIsNum) {
-                        return bDescending ? nRight - nLeft : nLeft - nRight;
-                    }
-
-                    if (bLeftIsNum && !bRightIsNum) { return -1; }
-                    if (!bLeftIsNum && bRightIsNum) { return 1; }
-
-                    var sLowLeft = sLeftStr.toLowerCase();
-                    var sLowRight = sRightStr.toLowerCase();
-
-                    if (sLowLeft < sLowRight) { return bDescending ? 1 : -1; }
-                    if (sLowLeft > sLowRight) { return bDescending ? -1 : 1; }
-                    return 0;
-                };
-
-                // Step A: Sort main items
-                aFilteredItems.sort(fnCompareValues);
-
-                // Step B: Sort sub-items cleanly grouped under parents
-                aFilteredSubItems.sort(function (oLeft, oRight) {
-                    if (String(oLeft.ParentId) !== String(oRight.ParentId)) {
-                        var iLeftParentIdx = aFilteredItems.findIndex(function (p) { return String(p.RootId) === String(oLeft.ParentId); });
-                        var iRightParentIdx = aFilteredItems.findIndex(function (p) { return String(p.RootId) === String(oRight.ParentId); });
-                        return iLeftParentIdx - iRightParentIdx;
-                    }
-                    return fnCompareValues(oLeft, oRight);
-                });
-            }
-
-            // 3. Reassemble and push to Model
-            var oFinalPayload = {
-                Header: oDeepTable.Header,
-                SubHeader: oDeepTable.SubHeader,
-                Items: aFilteredItems,
-                SubItems: aFilteredSubItems
-            };
-            var aFinalDataSet = this._fnGenerateDataSet(oFinalPayload);
-            oSubconModel.setProperty("/ItemsSet", aFinalDataSet);
-            oSubconModel.refresh(true);
-            //if (this._oVM) {
-                this._oVM.setModified(true);
-           // }
-        },
-        _evalPersoRowMatches: function (oRowData, aFilters) {
-            var oTableInstance = this._oUIDynamicTable || this.byId("tblsubcon");
-            var aColumns = oTableInstance ? oTableInstance.getColumns() : [];
-
-            return aFilters.every(function (oFilter) {
-                var sKey = oFilter.key;
-                var sResolvedPath = sKey;
-
-                // Find the UI5 Column by personalization key
-                var oColumn = aColumns.find(function (oCol) { return oCol.data("p13nKey") === sKey; });
-
-                if (oColumn) {
-                    // Option A: If you store the "colX" key directly on the column custom data, e.g., data("modelPath")
-                    // sResolvedPath = oColumn.data("modelPath"); 
-
-                    // Option B: Fallback if your model data keys correspond to the index of the columns (e.g., Column 0 = col1)
-                    var iColIndex = aColumns.indexOf(oColumn);
-                    sResolvedPath = "Col" + (iColIndex + 1); // Yields "col1", "col2", etc.
-                }
-
-                // Now oRowData[sResolvedPath] will correctly grab oRowData["col1"] instead of undefined
-                var vRowValue = oRowData[sResolvedPath];
-                if (vRowValue === undefined || vRowValue === null) { vRowValue = ""; }
-                vRowValue = String(vRowValue).toLowerCase();
-
-                var aValues = oFilter.values || [];
-                if (aValues.length > 0) {
-                    return aValues.some(function (vVal) {
-                        var sLowVal = String(vVal || "").toLowerCase();
-                        if (oFilter.operator === "Contains") {
-                            return vRowValue.indexOf(sLowVal) !== -1;
-                        }
-                        return vRowValue === sLowVal;
-                    });
-                }
-
-                if (oFilter.operator === "BT") {
-                    var sLowRange = String(oFilter.value1 || "").toLowerCase();
-                    var sHighRange = String(oFilter.value2 || "").toLowerCase();
-                    if (!sLowRange && !sHighRange) { return true; }
-                    return Number(vRowValue) >= Number(sLowRange) && Number(vRowValue) <= Number(sHighRange);
-                }
-
-                var sCompareValue = String(oFilter.value1 || "").toLowerCase();
-                if (!sCompareValue) { return true; }
-
-                switch (oFilter.operator) {
-                    case "Contains": return vRowValue.indexOf(sCompareValue) !== -1;
-                    case "EQ": return vRowValue === sCompareValue;
-                    case "GT": return Number(vRowValue) > Number(sCompareValue);
-                    case "LT": return Number(vRowValue) < Number(sCompareValue);
-                    default: return true;
-                }
-            });
+            // The selection is stored by position. Keeping it could select, and deliver, another assembly
+            this._oUIDynamicTable.clearSelection();
+            this.getModel("subconModel").setProperty("/ItemsSet", RowRules.apply(this._aAllRows || [], aFilters, aSorters));
         }
     });
 });

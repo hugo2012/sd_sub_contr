@@ -88,6 +88,19 @@ sap.ui.define([
             }
 
         }   ,
+        /**
+         * Reads a quantity as sent by the backend: "1,000" and "1,000.5" use the comma as thousands separator.
+         * If a dot comes before the last comma ("1.000,5"), the comma is the decimal separator.
+         * @returns {number} NaN if the value is empty or not a number
+         */
+        parseQuantity: function (vValue) {
+            let sValue = String(vValue === undefined || vValue === null ? "" : vValue).trim();
+            if (sValue.includes(".") && sValue.lastIndexOf(",") > sValue.lastIndexOf(".")) {
+                sValue = sValue.replace(/\./g, "").replace(",", ".");
+            }
+            sValue = sValue.replace(/,/g, "");
+            return sValue === "" ? NaN : Number(sValue);
+        },
         fnFormatNumeric: function(a,b,c){
            // debugger;
               var oFloatNumberFormat = NumberFormat.getFloatInstance({

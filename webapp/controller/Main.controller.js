@@ -98,18 +98,7 @@ sap.ui.define([
          *  -------------------------------------------
          */
         _initPersonalization: async function () {
-            const oPersService = await sap.ushell.Container.getServiceAsync("Personalization");
-            this._oPersContainer = await new Promise((resolve, reject) => {
-                const oScope = {
-                    keyCategory: oPersService.constants.keyCategory.FIXED_KEY,
-                    writeFrequency: oPersService.constants.writeFrequency.LOW,
-                    clientStorageAllowed: true
-                };
-
-                oPersService.getPersonalizationContainer("comboschsdsubcntr", oScope)
-                    .done(resolve)
-                    .fail(reject);
-            });
+            this._oPersContainer = await this.loadPersContainer("comboschsdsubcntr");
         },
         /** -------------------------------------------
         *  LOAD VARIANTS FROM PERSISTENCE
@@ -117,7 +106,7 @@ sap.ui.define([
         */
         _loadVariants: async function () {
             const oContainer = this._oPersContainer;
-            const oVariantData = oContainer.getItemValue("variants") || [];
+            const oVariantData = (oContainer && oContainer.getItemValue("variants")) || [];
 
             const oModel = this.getView().getModel("view");
             //oModel.setProperty("/variants", oVariantData);
@@ -168,14 +157,7 @@ sap.ui.define([
          *  -------------------------------------------
          */
         _saveVariantsToPers: async function () {
-            const oContainer = this._oPersContainer;
-            const oModel = this.getView().getModel("view");
-            const aVariants = oModel.getProperty("/variants");
-
-            oContainer.setItemValue("variants", aVariants);
-            await new Promise((resolve, reject) => {
-                oContainer.save().done(resolve).fail(reject);
-            });
+            await this.saveVariants(this._oPersContainer, this.getView().getModel("view").getProperty("/variants"));
         },
 
         /** -------------------------------------------
