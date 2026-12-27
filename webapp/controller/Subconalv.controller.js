@@ -92,7 +92,7 @@ sap.ui.define([
             if (sPreviousHash !== undefined) {
                 window.history.go(-1);
             } else {
-                this.getOwnerComponent().getRouter().navTo("TargetMain", {}, true);
+                this.getOwnerComponent().getRouter().navTo("RouteMain", {}, true);
             }
         },
 
