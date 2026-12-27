@@ -5,8 +5,9 @@ sap.ui.define([
     "../util/Formatter",
     "../custom/Input",
     "com/bosch/rb1m/sd/sd_subcontr/model/models",
-    "com/bosch/rb1m/sd/sd_subcontr/util/TablePersoHelper"
-], function (JSONModel, BaseController, sapUiCoreLib, Formatter, CustomInput, Models, TablePersoHelper) {
+    "com/bosch/rb1m/sd/sd_subcontr/util/TablePersoHelper",
+    "sap/m/MessageBox"
+], function (JSONModel, BaseController, sapUiCoreLib, Formatter, CustomInput, Models, TablePersoHelper, MessageBox) {
     "use strict";
 
     var ValueState = sapUiCoreLib.ValueState;
@@ -112,6 +113,7 @@ sap.ui.define([
                     if (oData._ItemsNav.length > 0) {
                         oSubconModel.setProperty("/bDisplayEnable", true);
                         this.fnBuildDynamicTableData(oDeepTableData);
+                        this._fnWarnIfLimitReached(oDeepTableData);
                     } else {
                         this.fnBuildDynamicTableData(oDeepTableData);
                         oSubconModel.setProperty("/bDisplayEnable", false);
@@ -125,6 +127,15 @@ sap.ui.define([
                     this._fnHandleErrorExe(oError.error.message);
                 }.bind(this)
             );
+        },
+
+        // "Top" is sent to the backend. If the result reaches it, there may be more data.
+        _fnWarnIfLimitReached: function (oDeepTableData) {
+            var iMain = oDeepTableData.Items.length;
+            var iTotal = iMain + oDeepTableData.SubItems.length;
+            if (iMain >= this._isSizeLimit || iTotal === this._isSizeLimit) {
+                MessageBox.warning(this.getResourceBundle().getText("dialog.warning.result.limit", [this._isSizeLimit]));
+            }
         },
 
         _extractError: function (oError) {
@@ -1099,19 +1110,9 @@ sap.ui.define([
             var aHeaders = oData.Header;
             var aSubHeaders = oData.SubHeader;
             var aSubItems = oData.SubItems;
-            var aTruncatedSubItems = [];
-            var aTruncatedItems = [];
 
-            for (let i = 0; i < aSubItems.length; i++) {
-                if (i > this._isSizeLimit) { break; }
-                aTruncatedSubItems.push(aSubItems[i]);
-            }
-            for (let i = 0; i < aItems.length; i++) {
-                if (i > this._isSizeLimit) { break; }
-                aTruncatedItems.push(aItems[i]);
-            }
-
-            return this.fnReGenerateOdataSet(aHeaders, aTruncatedItems, aSubHeaders, aTruncatedSubItems);
+            // Never cut the data here: a delivery would silently miss components
+            return this.fnReGenerateOdataSet(aHeaders, aItems, aSubHeaders, aSubItems);
         },
 
         fnReGenerateOdataSet: function (aHeaders, aItems, aSubHeaders, aSubItems) {
@@ -1192,6 +1193,8 @@ sap.ui.define([
         },
 
         onCrtDlvr: function () {
+            // Ignore further clicks while a creation is running
+            if (this._bCreateRunning) { return; }
             var oPayload = this.fnBuildDeepentity();
             var aSelectedIndices = this._oUIDynamicTable.getSelectedIndices();
             var aItemsSet = this.getModel("subconModel").getProperty("/ItemsSet");
@@ -1284,6 +1287,7 @@ sap.ui.define([
             oPayload.RunMode = "C";
 
             if (oPayload._ItemsNav.length > 0) {
+                this._bCreateRunning = true;
                 this.setBusy(true);
                 this.getService().postProcessCreateDeepEntity(oPayload).then(
                     function (oResponse) {
@@ -1341,7 +1345,9 @@ sap.ui.define([
                         this.setBusy(false);
                         this._fnHandleErrorExe(oError.error.message);
                     }.bind(this)
-                );
+                ).finally(function () {
+                    this._bCreateRunning = false;
+                }.bind(this));
             } else {
                 this._fnHandleErrorExe(this.getResourceBundle().getText("dialog.infor.nodata.selected"));
             }

@@ -25,7 +25,8 @@ sap.ui.define([
 		*/
 		
 		setBusy: function (bBusy) {
-			this.getView().setBusy(bBusy);
+			// No delay: the default of 1000 ms would let a second click through
+			this.getView().setBusyIndicatorDelay(0).setBusy(bBusy);
 		},
 
 		setGlobalBusy: function (bBusy) {
