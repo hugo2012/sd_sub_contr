@@ -9,36 +9,12 @@
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
     </edmx:Reference>
-<<<<<<< HEAD
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
-=======
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
->>>>>>> a18df50 (first 1 commit)
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
     </edmx:Reference>
-<<<<<<< HEAD
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
-=======
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
     </edmx:Reference>
@@ -50,36 +26,27 @@
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
->>>>>>> a18df50 (first 1 commit)
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
     </edmx:Reference>
-<<<<<<< HEAD
-=======
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
     </edmx:Reference>
->>>>>>> a18df50 (first 1 commit)
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
     </edmx:Reference>
-<<<<<<< HEAD
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
-=======
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
->>>>>>> a18df50 (first 1 commit)
     </edmx:Reference>
     <edmx:DataServices>
         <Schema Namespace="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001" Alias="SAP__self">
@@ -95,16 +62,10 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-<<<<<<< HEAD
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_ReqDatNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-=======
             <EntityType Name="xRB1MxSD_C_ASSEPRDType">
                 <Key>
                     <PropertyRef Name="AssePrdId"/>
@@ -113,7 +74,6 @@
                 <Property Name="PrdGroup" Type="Edm.String" Nullable="false" MaxLength="9"/>
                 <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="40"/>
             </EntityType>
->>>>>>> a18df50 (first 1 commit)
             <EntityType Name="xRB1MxSD_C_ITEMSType">
                 <Key>
                     <PropertyRef Name="MainIndex"/>
@@ -122,15 +82,9 @@
                     <PropertyRef Name="IsMain"/>
                 </Key>
                 <Property Name="MainIndex" Type="Edm.Int32" Nullable="false"/>
-<<<<<<< HEAD
-                <Property Name="HeaderIndex" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="ItemsIndex" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="IsMain" Type="Edm.String" Nullable="false" MaxLength="1"/>
-=======
                 <Property Name="HeaderIndex" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="ItemsIndex" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="IsMain" Type="Edm.Boolean" Nullable="false"/>
->>>>>>> a18df50 (first 1 commit)
                 <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Col1" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Col2" Type="Edm.String" Nullable="false" MaxLength="60"/>
@@ -158,15 +112,9 @@
                 <Property Name="Col24" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Col25" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Action" Type="Edm.String" Nullable="false" MaxLength="60"/>
-<<<<<<< HEAD
-                <Property Name="RootId" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="ParentId" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
                 <Property Name="RootId" Type="Edm.String" Nullable="false" MaxLength="10"/>
                 <Property Name="ParentId" Type="Edm.String" Nullable="false" MaxLength="10"/>
                 <Property Name="EditDelQty" Type="Edm.Boolean" Nullable="false"/>
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_ItemsNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
@@ -182,16 +130,10 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-<<<<<<< HEAD
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_CompoNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-=======
             <EntityType Name="xRB1MxSD_C_STORBINType">
                 <Key>
                     <PropertyRef Name="WareHNo"/>
@@ -209,7 +151,6 @@
                 <Property Name="VolumeUnit" Type="Edm.String" Nullable="false" MaxLength="3"/>
                 <Property Name="StorBinOccupiedVolume" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="3"/>
             </EntityType>
->>>>>>> a18df50 (first 1 commit)
             <EntityType Name="xRB1MxSD_C_VENDORSOType">
                 <Key>
                     <PropertyRef Name="MainIndex"/>
@@ -221,16 +162,10 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-<<<<<<< HEAD
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_VendorNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-=======
             <EntityType Name="xRB1MxSD_C_COMPOType">
                 <Key>
                     <PropertyRef Name="CompoId"/>
@@ -272,7 +207,6 @@
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
->>>>>>> a18df50 (first 1 commit)
             <EntityType Name="xRB1MxSD_C_STORTYPSOType">
                 <Key>
                     <PropertyRef Name="MainIndex"/>
@@ -284,16 +218,10 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-<<<<<<< HEAD
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_StorTyNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-=======
             <EntityType Name="xRB1MxSD_C_SHIPPOINTType">
                 <Key>
                     <PropertyRef Name="ShippingPoint"/>
@@ -303,17 +231,12 @@
                 <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
                 <Property Name="ShippingPointName" Type="Edm.String" Nullable="false" MaxLength="30"/>
             </EntityType>
->>>>>>> a18df50 (first 1 commit)
             <EntityType Name="xRB1MxSD_C_DYNTABType">
                 <Key>
                     <PropertyRef Name="MainId"/>
                 </Key>
                 <Property Name="MainId" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="60"/>
-<<<<<<< HEAD
-                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
                 <Property Name="RunMode" Type="Edm.String" Nullable="false" MaxLength="1"/>
                 <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
                 <Property Name="ShipPoint" Type="Edm.String" Nullable="false" MaxLength="4"/>
@@ -328,7 +251,6 @@
                 <Property Name="componentstock" Type="Edm.String" Nullable="false" MaxLength="1"/>
                 <Property Name="Skip" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="Top" Type="Edm.Int32" Nullable="false"/>
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_AssePrNav" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ASSEPRDSOType)" Partner="_DynTab">
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
@@ -341,12 +263,9 @@
                 <NavigationProperty Name="_ItemsNav" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ITEMSType)" Partner="_DynTab">
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
-<<<<<<< HEAD
-=======
                 <NavigationProperty Name="_Message" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_MSGRESType)" Partner="_DynTab">
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_PurOrdNav" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PURCORDSOType)" Partner="_DynTab">
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
@@ -363,8 +282,6 @@
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-=======
             <EntityType Name="xRB1MxSD_C_WAREHNOType">
                 <Key>
                     <PropertyRef Name="WareHNoOld"/>
@@ -376,7 +293,6 @@
                 <Property Name="WareHNo" Type="Edm.String" Nullable="false" MaxLength="4"/>
                 <Property Name="WareHDescr" Type="Edm.String" Nullable="false" MaxLength="40"/>
             </EntityType>
->>>>>>> a18df50 (first 1 commit)
             <EntityType Name="xRB1MxSD_C_HEADERType">
                 <Key>
                     <PropertyRef Name="MainIndex"/>
@@ -385,18 +301,6 @@
                 </Key>
                 <Property Name="MainIndex" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="HeaderIndex" Type="Edm.Byte" Nullable="false"/>
-<<<<<<< HEAD
-                <Property Name="IsMain" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="60"/>
-                <Property Name="HeaderName" Type="Edm.String" Nullable="false" MaxLength="30"/>
-                <Property Name="HeaderType" Type="Edm.String" Nullable="false" MaxLength="40"/>
-                <Property Name="HeaderKey" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="HeaderValue" Type="Edm.String" Nullable="false" MaxLength="60"/>
-                <Property Name="MainPosition" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="Editable" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="Visible" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
                 <Property Name="IsMain" Type="Edm.Boolean" Nullable="false"/>
                 <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="HeaderName" Type="Edm.String" Nullable="false" MaxLength="30"/>
@@ -406,13 +310,10 @@
                 <Property Name="MainPosition" Type="Edm.Byte" Nullable="false"/>
                 <Property Name="Editable" Type="Edm.Boolean" Nullable="false"/>
                 <Property Name="Visible" Type="Edm.Boolean" Nullable="false"/>
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_HeaderNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-=======
             <EntityType Name="xRB1MxSD_C_PLANTType">
                 <Key>
                     <PropertyRef Name="Plant"/>
@@ -420,7 +321,6 @@
                 <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
                 <Property Name="PlantName" Type="Edm.String" Nullable="false" MaxLength="30"/>
             </EntityType>
->>>>>>> a18df50 (first 1 commit)
             <EntityType Name="xRB1MxSD_C_STORBINSOType">
                 <Key>
                     <PropertyRef Name="MainIndex"/>
@@ -432,10 +332,6 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-<<<<<<< HEAD
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_StorBiNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
@@ -451,16 +347,10 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-<<<<<<< HEAD
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_AssePrNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-=======
             <EntityType Name="xRB1MxSD_C_VENDORType">
                 <Key>
                     <PropertyRef Name="VendorID"/>
@@ -480,7 +370,6 @@
                 <Property Name="PurchaseOrderDate" Type="Edm.Date"/>
                 <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
             </EntityType>
->>>>>>> a18df50 (first 1 commit)
             <EntityType Name="xRB1MxSD_C_PURCORDSOType">
                 <Key>
                     <PropertyRef Name="MainIndex"/>
@@ -492,36 +381,16 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-<<<<<<< HEAD
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
-=======
->>>>>>> a18df50 (first 1 commit)
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_PurOrdNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-<<<<<<< HEAD
-            <ComplexType Name="SAP__Message">
-                <Property Name="code" Type="Edm.String" Nullable="false"/>
-                <Property Name="message" Type="Edm.String" Nullable="false"/>
-                <Property Name="target" Type="Edm.String"/>
-                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
-                <Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
-                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="longtextUrl" Type="Edm.String"/>
-            </ComplexType>
-            <EntityContainer Name="Container">
-                <EntitySet Name="xRB1MxSD_C_ASSEPRDSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ASSEPRDSOType">
-                    <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
-                </EntitySet>
-=======
             <EntityContainer Name="Container">
                 <EntitySet Name="xRB1MxSD_C_ASSEPRD" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ASSEPRDType"/>
                 <EntitySet Name="xRB1MxSD_C_ASSEPRDSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ASSEPRDSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
                 <EntitySet Name="xRB1MxSD_C_COMPO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_COMPOType"/>
->>>>>>> a18df50 (first 1 commit)
                 <EntitySet Name="xRB1MxSD_C_COMPOSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_COMPOSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
@@ -530,10 +399,7 @@
                     <NavigationPropertyBinding Path="_CompoNav" Target="xRB1MxSD_C_COMPOSO"/>
                     <NavigationPropertyBinding Path="_HeaderNav" Target="xRB1MxSD_C_HEADER"/>
                     <NavigationPropertyBinding Path="_ItemsNav" Target="xRB1MxSD_C_ITEMS"/>
-<<<<<<< HEAD
-=======
                     <NavigationPropertyBinding Path="_Message" Target="xRB1MxSD_C_MSGRES"/>
->>>>>>> a18df50 (first 1 commit)
                     <NavigationPropertyBinding Path="_PurOrdNav" Target="xRB1MxSD_C_PURCORDSO"/>
                     <NavigationPropertyBinding Path="_ReqDatNav" Target="xRB1MxSD_C_REQDATESO"/>
                     <NavigationPropertyBinding Path="_StorBiNav" Target="xRB1MxSD_C_STORBINSO"/>
@@ -546,31 +412,17 @@
                 <EntitySet Name="xRB1MxSD_C_ITEMS" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ITEMSType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
-<<<<<<< HEAD
-=======
                 <EntitySet Name="xRB1MxSD_C_MSGRES" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_MSGRESType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
                 <EntitySet Name="xRB1MxSD_C_PLANT" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PLANTType"/>
                 <EntitySet Name="xRB1MxSD_C_PURCORD" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PURCORDType"/>
->>>>>>> a18df50 (first 1 commit)
                 <EntitySet Name="xRB1MxSD_C_PURCORDSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PURCORDSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
                 <EntitySet Name="xRB1MxSD_C_REQDATESO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_REQDATESOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
-<<<<<<< HEAD
-                <EntitySet Name="xRB1MxSD_C_STORBINSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORBINSOType">
-                    <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
-                </EntitySet>
-                <EntitySet Name="xRB1MxSD_C_STORTYPSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORTYPSOType">
-                    <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
-                </EntitySet>
-                <EntitySet Name="xRB1MxSD_C_VENDORSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_VENDORSOType">
-                    <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
-                </EntitySet>
-=======
                 <EntitySet Name="xRB1MxSD_C_SHIPPOINT" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_SHIPPOINTType"/>
                 <EntitySet Name="xRB1MxSD_C_STORBIN" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORBINType"/>
                 <EntitySet Name="xRB1MxSD_C_STORBINSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORBINSOType">
@@ -585,7 +437,6 @@
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
                 <EntitySet Name="xRB1MxSD_C_WAREHNO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_WAREHNOType"/>
->>>>>>> a18df50 (first 1 commit)
             </EntityContainer>
             <Annotations Target="SAP__self.xRB1MxSD_C_REQDATESOType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -595,10 +446,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_REQDATESOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Requirement Date"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_REQDATESO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -606,8 +453,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -633,19 +478,11 @@
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
                 <Annotation Term="SAP__capabilities.InsertRestrictions">
                     <Record>
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDType/AssePrdId">
                 <Annotation Term="SAP__common.IsUpperCase"/>
@@ -684,7 +521,6 @@
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
                         <PropertyValue Property="Updatable" Bool="false"/>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -704,17 +540,10 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ITEMSType/IsMain">
                 <Annotation Term="SAP__core.Computed"/>
-<<<<<<< HEAD
-            </Annotations>
-            <Annotations Target="SAP__self.xRB1MxSD_C_ITEMSType">
-                <Annotation Term="SAP__common.Label" String="Custome Entity for Items"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
                 <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ITEMSType">
                 <Annotation Term="SAP__common.Label" String="Custome Entity for Items"/>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_ITEMS">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -722,18 +551,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
-                    <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -747,7 +564,6 @@
                                 <PropertyPath>_DynTab</PropertyPath>
                             </Collection>
                         </PropertyValue>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -755,8 +571,6 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.DeepUpdateSupport">
                     <Record>
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
@@ -767,7 +581,6 @@
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_COMPOSOType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -777,10 +590,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_COMPOSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Component"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_COMPOSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -788,18 +597,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
-                    <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -813,7 +610,6 @@
                                 <PropertyPath>_DynTab</PropertyPath>
                             </Collection>
                         </PropertyValue>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -821,8 +617,6 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.DeepUpdateSupport">
                     <Record>
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
@@ -1012,7 +806,6 @@
                 </Annotation>
                 <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
                 <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_VENDORSOType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -1022,10 +815,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_VENDORSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Vendor"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_VENDORSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -1033,18 +822,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
-                    <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -1058,7 +835,6 @@
                                 <PropertyPath>_DynTab</PropertyPath>
                             </Collection>
                         </PropertyValue>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -1066,8 +842,6 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.DeepUpdateSupport">
                     <Record>
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
@@ -1274,7 +1048,6 @@
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_STORTYPSOType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -1284,10 +1057,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_STORTYPSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Storage Type"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_STORTYPSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -1295,8 +1064,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -1349,19 +1116,11 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
                 <Annotation Term="SAP__capabilities.InsertRestrictions">
                     <Record>
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
                 <Annotation Term="SAP__capabilities.DeleteRestrictions">
                     <Record>
                         <PropertyValue Property="Deletable" Bool="false"/>
@@ -1370,7 +1129,6 @@
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
                         <PropertyValue Property="Updatable" Bool="false"/>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -1382,8 +1140,6 @@
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/MainId">
                 <Annotation Term="SAP__core.Computed"/>
             </Annotations>
-<<<<<<< HEAD
-=======
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/Plant">
                 <Annotation Term="SAP__common.IsUpperCase"/>
                 <Annotation Term="SAP__common.Label" String="Werk"/>
@@ -1437,7 +1193,6 @@
                 <Annotation Term="SAP__common.QuickInfo" String="Materialnummer"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
             </Annotations>
->>>>>>> a18df50 (first 1 commit)
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_AssePrNav">
                 <Annotation Term="SAP__common.Composition"/>
             </Annotations>
@@ -1479,8 +1234,6 @@
                                     </PropertyValue>
                                 </Record>
                                 <Record>
-<<<<<<< HEAD
-=======
                                     <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Message"/>
                                     <PropertyValue Property="InsertRestrictions">
                                         <Record>
@@ -1489,7 +1242,6 @@
                                     </PropertyValue>
                                 </Record>
                                 <Record>
->>>>>>> a18df50 (first 1 commit)
                                     <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_PurOrdNav"/>
                                     <PropertyValue Property="InsertRestrictions">
                                         <Record>
@@ -1538,13 +1290,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -1567,7 +1312,6 @@
                                 <PropertyPath>_VendorNav</PropertyPath>
                             </Collection>
                         </PropertyValue>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -1575,14 +1319,11 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.DeepUpdateSupport">
                     <Record>
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_CompoNav">
                 <Annotation Term="SAP__common.Composition"/>
@@ -1593,12 +1334,9 @@
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_ItemsNav">
                 <Annotation Term="SAP__common.Composition"/>
             </Annotations>
-<<<<<<< HEAD
-=======
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_Message">
                 <Annotation Term="SAP__common.Composition"/>
             </Annotations>
->>>>>>> a18df50 (first 1 commit)
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_PurOrdNav">
                 <Annotation Term="SAP__common.Composition"/>
             </Annotations>
@@ -1616,9 +1354,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType">
                 <Annotation Term="SAP__common.Label" String="Dynamic Table Root View Entity"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType/WareHNoOld">
                 <Annotation Term="SAP__common.IsUpperCase"/>
@@ -1672,7 +1407,6 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -1682,17 +1416,10 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType/IsMain">
                 <Annotation Term="SAP__core.Computed"/>
-<<<<<<< HEAD
-            </Annotations>
-            <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType">
-                <Annotation Term="SAP__common.Label" String="Custome Entity for Header"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
                 <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType">
                 <Annotation Term="SAP__common.Label" String="Custome Entity for Header"/>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_HEADER">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -1700,8 +1427,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -1727,19 +1452,11 @@
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
                 <Annotation Term="SAP__capabilities.InsertRestrictions">
                     <Record>
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_PLANTType/Plant">
                 <Annotation Term="SAP__common.Text" Path="PlantName"/>
@@ -1771,7 +1488,6 @@
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
                         <PropertyValue Property="Updatable" Bool="false"/>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -1788,10 +1504,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_STORBINSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Storage Bin"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_STORBINSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -1799,18 +1511,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
-                    <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -1824,7 +1524,6 @@
                                 <PropertyPath>_DynTab</PropertyPath>
                             </Collection>
                         </PropertyValue>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -1832,8 +1531,6 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.DeepUpdateSupport">
                     <Record>
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
@@ -1844,7 +1541,6 @@
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDSOType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -1854,10 +1550,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Assembly Product"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_ASSEPRDSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -1865,8 +1557,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -1892,19 +1582,11 @@
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
                     </Record>
                 </Annotation>
->>>>>>> a18df50 (first 1 commit)
                 <Annotation Term="SAP__capabilities.InsertRestrictions">
                     <Record>
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_VENDORType/VendorID">
                 <Annotation Term="SAP__common.IsUpperCase"/>
@@ -1994,7 +1676,6 @@
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
                         <PropertyValue Property="Updatable" Bool="false"/>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -2011,10 +1692,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Purchase Order"/>
-<<<<<<< HEAD
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
-=======
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_PURCORDSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -2022,18 +1699,6 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
-                    <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-=======
                 <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
                         <PropertyValue Property="Readable" Bool="false"/>
@@ -2047,7 +1712,6 @@
                                 <PropertyPath>_DynTab</PropertyPath>
                             </Collection>
                         </PropertyValue>
->>>>>>> a18df50 (first 1 commit)
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -2055,66 +1719,6 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
-<<<<<<< HEAD
-            </Annotations>
-            <Annotations Target="SAP__self.Container">
-                <Annotation Term="SAP__aggregation.ApplySupported">
-                    <Record>
-                        <PropertyValue Property="Transformations">
-                            <Collection>
-                                <String>aggregate</String>
-                                <String>groupby</String>
-                                <String>filter</String>
-                            </Collection>
-                        </PropertyValue>
-                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
-                <Annotation Term="SAP__capabilities.FilterFunctions">
-                    <Collection>
-                        <String>eq</String>
-                        <String>ne</String>
-                        <String>gt</String>
-                        <String>ge</String>
-                        <String>lt</String>
-                        <String>le</String>
-                        <String>and</String>
-                        <String>or</String>
-                        <String>contains</String>
-                        <String>startswith</String>
-                        <String>endswith</String>
-                        <String>any</String>
-                        <String>all</String>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.SupportedFormats">
-                    <Collection>
-                        <String>application/json</String>
-                        <String>application/pdf</String>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__PDF.Features">
-                    <Record>
-                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
-                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
-                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
-                        <PropertyValue Property="Border" Bool="true"/>
-                        <PropertyValue Property="CoverPage" Bool="true"/>
-                        <PropertyValue Property="FitToPage" Bool="true"/>
-                        <PropertyValue Property="FontName" Bool="true"/>
-                        <PropertyValue Property="FontSize" Bool="true"/>
-                        <PropertyValue Property="Margin" Bool="true"/>
-                        <PropertyValue Property="Padding" Bool="true"/>
-                        <PropertyValue Property="Signature" Bool="true"/>
-                        <PropertyValue Property="HeaderFooter" Bool="true"/>
-                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
-                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
-                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
-=======
                 <Annotation Term="SAP__capabilities.DeepUpdateSupport">
                     <Record>
                         <PropertyValue Property="ContentIDSupported" Bool="true"/>
@@ -2187,7 +1791,6 @@
                 <Annotation Term="SAP__common.Heading" String="BelegDat"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Datum des Einkaufsbelegs"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EBDAT"/>
->>>>>>> a18df50 (first 1 commit)
             </Annotations>
         </Schema>
     </edmx:DataServices>

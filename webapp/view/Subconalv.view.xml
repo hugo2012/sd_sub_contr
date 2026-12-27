@@ -1,80 +1,3 @@
-<<<<<<< HEAD
-<mvc:View controllerName="com.bosch.rb1m.sd.sd_subcontr.controller.Subconalv" 
-	xmlns:mvc="sap.ui.core.mvc"
-		xmlns:m="sap.m"
-		xmlns:columnmenu="sap.m.table.columnmenu"
-		xmlns="sap.ui.table"
-		xmlns:f="sap.f"
-        xmlns:core="sap.ui.core"
-        xmlns:fb="sap.ui.comp.filterbar"
-		xmlns:layout="sap.ui.layout"
-        xmlns:svm="sap.ui.comp.smartvariants"
-		xmlns:rowmodes="sap.ui.table.rowmodes"
-		xmlns:sap.ui.fl="sap.ui.fl"
-		xmlns:sap.ui.dt="sap.ui.dt"
-		 xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
-		>
-		<f:DynamicPage id="PageId_Subconalv" >			
-			<f:title>
-				<f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
-					<f:heading>
-					</f:heading>				
-					<f:content>
-					</f:content>	
-					 <f:actions>
-						<m:ToolbarSpacer id="_IDGenToolbarSpacer"/>
-						<m:Button id="btnCrtDlvr" text="{i18n>btnCrtDlvr}" enabled="{subconModel>/createEnable}" type="Transparent"
-						press="onCrtDlvr"/>
-						<m:Button id="btnStockOvr" text="{i18n>btnStockOvr}" enabled="{subconModel>/bDisplayEnable}" type="Transparent"
-						press="onStockOvr"/>
-						<m:Button id="btnStockOrRqmts" text="{i18n>btnStockOrRqmts}" enabled="{subconModel>/bDisplayEnable}" type="Transparent"
-						press="onStockOrRqmts"/>
-					</f:actions>		
-				</f:DynamicPageTitle>
-			</f:title>
-			<f:content> 	
-				<Table			
-						id="tblsubcon"
-						selectionMode="MultiToggle"
-						enableColumnFreeze="true"
-						enableCellFilter="true"
-						ariaLabelledBy="title"
-						rowSelectionChange=".onRowSelectionChange"			
-						showNoData="true"
-						columnResize="onColumnResize" columnMove="onColumnMove" 
-						rowMode="Auto" 
-						>	
-				<extension>
-                <m:OverflowToolbar id="_IDGenOverflowToolbar1" visible="true">
-                    <m:Title id="title" text=""/>
-                    <m:ToolbarSeparator id="_IDGenToolbarSeparator"/>
-                    <m:VariantManagement id="variantManagementSubcon" selectedKey="{view>/selectedKey}" items="{view>/variants}"
-                        select="onVariantSelect" save="onVariantSave" manage="onVariantManage" showSaveAs="true" showFooter="true">
-                        <m:items>
-                            <m:VariantItem id="_IDGenVariantItemSubcon"
-                                key="{view>key}"
-                                text="{view>text}"
-                                executeOnSelect="false"
-                                changeable="{= ${view>key} !== 'Default' }"
-                                sharing="{= ${view>key} === 'Default' ? 'Public' : 'Private'}"
-                                author="{= ${view>key} === 'Default' ? 'SAP' : ${view>author}}"
-                                remove="{= ${view>key} !== 'Default' }"
-                                rename="{= ${view>key} !== 'Default' }"/>
-                        </m:items>
-                    </m:VariantManagement>
-                    <m:ToolbarSpacer id="_IDGenToolbarSpacer1"/>
-                    <m:Button id="_IDGenButton" icon="sap-icon://action-settings" press="openPersoDialog"/>
-                </m:OverflowToolbar>
-				</extension>
-				<dependents>
-					<columnmenu:Menu id="menu">
-					</columnmenu:Menu>
-				</dependents>
-					</Table>	
-			</f:content> 				
-		</f:DynamicPage>
-</mvc:View>
-=======
 <mvc:View
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:m="sap.m"
@@ -164,9 +87,9 @@
                                     changeable="true"
                                     sharing="{view>sharing}"
                                     enabled="true"
-                                    author="{= ${view>key} === 'Standard' ? 'SAP' : ${view>author}}"
-                                    remove="{= ${view>key} === 'Standard' ? false : true }"
-                                    rename="{= ${view>key} === 'Standard' ? false : true }"       
+                                    author="{= ${view>key} === 'Default' ? 'SAP' : ${view>author}}"
+                                    remove="{= ${view>key} === 'Default' ? false : true }"
+                                    rename="{= ${view>key} === 'Default' ? false : true }"       
                                                             
                                 />
                             </vm:items>
@@ -186,4 +109,3 @@
         </f:content>
     </f:DynamicPage>
 </mvc:View>
->>>>>>> a18df50 (first 1 commit)

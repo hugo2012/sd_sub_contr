@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 sap.ui.define([
 	"sap/ui/test/Opa5",
 	"./arrangements/Startup",
@@ -12,18 +11,3 @@ sap.ui.define([
 		autoWait: true
 	});
 });
-=======
-sap.ui.define([
-	"sap/ui/test/Opa5",
-	"./arrangements/Startup",
-	"./NavigationJourney"
-], function (Opa5, Startup) {
-	"use strict";
-
-	Opa5.extendConfig({
-		arrangements: new Startup(),
-		viewNamespace: "com.bosch.rb1m.sd.sdsubcontr.view.",
-		autoWait: true
-	});
-});
->>>>>>> a18df50 (first 1 commit)

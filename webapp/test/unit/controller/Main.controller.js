@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /*global QUnit*/
 
 sap.ui.define([
@@ -40,21 +39,3 @@ sap.ui.define([
 	});
 
 });
-=======
-/*global QUnit*/
-
-sap.ui.define([
-	"com/bosch/rb1m/sd/sdsubcontr/controller/Main.controller"
-], function (Controller) {
-	"use strict";
-
-	QUnit.module("Main Controller");
-
-	QUnit.test("I should test the Main controller", function (assert) {
-		var oAppController = new Controller();
-		oAppController.onInit();
-		assert.ok(oAppController);
-	});
-
-});
->>>>>>> a18df50 (first 1 commit)

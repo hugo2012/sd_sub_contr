@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-/* Enter your custom styles here */
-/* Enter your custom styles here */
-=======
->>>>>>> a18df50 (first 1 commit)
 /* In your CSS file */
 .hideCheckbox {
     pointer-events: none; /* Prevents click events */
@@ -15,16 +10,6 @@
 .div[aria-level='2'].sapUiTableRowHdr::before {
     border: none !important;
 }
-<<<<<<< HEAD
-/* .subHeader {
-
-    background-color: #e8eff6 !important;
-    font-family: "72-SemiboldDuplex", "72-SemiboldDuplexfull", "72", "72full", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    font-size: 11px;
-} */
-=======
->>>>>>> a18df50 (first 1 commit)
 .sapUiTableHeaderRow {
      background-color: #e8eff6 !important;
 }
@@ -34,12 +19,6 @@
 }
 .cussapMLnkSubtle {
     color: #131e29;
-<<<<<<< HEAD
-    text-decoration: underline; 
-}
-.sapMLnk:visited {
-    color: #131e29;
-=======
    /* color: red !important;*/
     text-decoration: underline; 
     text-decoration-color: red;
@@ -49,7 +28,6 @@
 }
 .sapMLnk:focus {
     color: #131e29 !important;;
->>>>>>> a18df50 (first 1 commit)
 }
 .myCustomLinkClass {
         text-decoration: wavy !important; /* Removes the underline */
@@ -57,9 +35,6 @@
         /* You can add other properties here, e.g., background-color: transparent !important; */
         pointer-events: none;
     }
-<<<<<<< HEAD
-
-=======
 /* Keep text readable when row is selected */
 .sapUiTableTrSel .cussapMLnkSubtle.sapMLnk,
 .sapUiTableTrSel .cussapMLnkSubtle.sapMLnk:active,
@@ -75,7 +50,6 @@
 .sapMListModeMulti .myCustomLinkClass.sapMLnk{
     color: #0854a0 !important;
 }
->>>>>>> a18df50 (first 1 commit)
  /* In your custom CSS file (e.g., style.css) */
 /* Custom CSS for a sticky sap.ui.table header */
 /* The header container has a fixed position */
@@ -107,20 +81,6 @@
 .sapUiTableContentRow.sapUiTableRowSel {
     background-color: #F9EFDB !important;
 }
-<<<<<<< HEAD
-/* .assemblyPrd {
-    background-color: #F9EFDB !important;
-}  */
-
-/* .noneEdit {
-    background-color: "lightslategrey" !important;
-    font-family: "72-SemiboldDuplex", "72-SemiboldDuplexfull", "72", "72full", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    font-size: 11px;
-}
- */
-=======
->>>>>>> a18df50 (first 1 commit)
 
  /* Ensure the grid cell container itself drops padding limits and expands color */
 .sapUiTableDataCell.subHeader {
@@ -157,26 +117,10 @@
     pointer-events: none;
 }  
 
-<<<<<<< HEAD
-/*  .columnRow:hover .moveButtons {
-    opacity: 1;
-    pointer-events: auto;
-}  */
-=======
->>>>>>> a18df50 (first 1 commit)
 .moveButtons .sapMBtn {
     margin-left: 4px;
 }
 
-<<<<<<< HEAD
-/* hide by default */
-/*  .columnRow .moveButtons {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}  */
-=======
->>>>>>> a18df50 (first 1 commit)
 
 /* show ONLY when selected */
 .columnRow.sapMLIBSelected .moveButtons {
@@ -185,13 +129,6 @@
      transition: transform 0.2s ease;
 }
 
-<<<<<<< HEAD
-/* .columnRow {
-    transition: transform 0.2s ease;
-} */
-
-=======
->>>>>>> a18df50 (first 1 commit)
 .sapUiDnDDragging {
     opacity: 0.5;
 }

@@ -1,28 +1,10 @@
-<<<<<<< HEAD
-# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
-
-specVersion: "3.1"
-metadata:
-  name: com.bosch.rb1m.sd.sdsubcontr
-type: application
-framework:
-  name: SAPUI5
-  version: 1.120.30
-  libraries:
-    - name: sap.m
-    - name: sap.ui.core
-    - name: sap.ushell
-    - name: themelib_sap_horizon
-server:
-  customMiddleware:
-=======
 specVersion: "4.0"
 metadata:
   name: com.bosch.rb1m.sd.sd_subcontr
 type: application
 framework:
   name: SAPUI5
-  version: 1.120.25
+  version: 1.136.9
   libraries:
     - name: sap.m
     - name: sap.ui.core
@@ -56,7 +38,6 @@ server:
             generateMockData: true
             resolveExternalServiceReferences: true
         annotations: []
->>>>>>> a18df50 (first 1 commit)
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:
@@ -66,37 +47,6 @@ server:
     - name: fiori-tools-preview
       afterMiddleware: fiori-tools-appreload
       configuration:
-<<<<<<< HEAD
-        flp:
-          theme: sap_horizon
-    - name: fiori-tools-proxy
-      afterMiddleware: compression
-      configuration:
-        ignoreCertErrors: false
-        backend:
-          - path: /sap
-            url: http://a1m-https-sso:42
-            destination: A1M
-          - url: http://a1m-https-sso:42
-            client: '011'
-            authenticationType: PrincipalPropagation
-            destination: A1M
-            path: /sap/opu/odata4/rb1m/sd_bi_subcon_process/srvd_a2x/rb1m/sd_srv_subcon_v4/0001/
-    - name: sap-fe-mockserver
-      beforeMiddleware: csp
-      configuration:
-        mountPath: /
-        services:
-          - urlPath: /sap/opu/odata4/rb1m/sd_subcon_proc_v4/default/rb1m/sd_subcon_maint_v4/0001
-            metadataPath: ./webapp/localService/mainService/metadata.xml
-            mockdataPath: ./webapp/localService/mainService/data
-            generateMockData: true
-          - urlPath: /sap/opu/odata4/rb1m/sd_bi_subcon_process/srvd_a2x/rb1m/sd_srv_subcon_v4/0001
-            metadataPath: ./webapp/localService/mainService/metadata.xml
-            mockdataPath: ./webapp/localService/mainService/data
-            generateMockData: true
-        annotations: []
-=======
         component: com.bosch.rb1m.sd.sd_subcontr
         ui5Theme: sap_horizon
 builder:
@@ -104,4 +54,3 @@ builder:
     excludes:
       - /test/**
       - /localService/**
->>>>>>> a18df50 (first 1 commit)
