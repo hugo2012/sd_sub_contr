@@ -125,7 +125,6 @@ sap.ui.define([
                 function (oError) {
                     this.setBusy(false);
                     this._fnHandleErrorExe(oError.error.message);
-                    this.fnCreateMockData();
                 }.bind(this)
             );
         },
