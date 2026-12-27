@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 sap.ui.define([
 	"com/bosch/rb1m/sd/sdsubcontr/test/unit/controller/Main.controller",
 	"com/bosch/rb1m/sd/sdsubcontr/test/unit/service/Service",
@@ -6,3 +7,10 @@ sap.ui.define([
 ], function () {
 	"use strict";
 });
+=======
+sap.ui.define([
+	"com/bosch/rb1m/sd/sdsubcontr/test/unit/controller/Main.controller"
+], function () {
+	"use strict";
+});
+>>>>>>> a18df50 (first 1 commit)

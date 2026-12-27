@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
 
 specVersion: "3.1"
@@ -14,6 +15,48 @@ framework:
     - name: themelib_sap_horizon
 server:
   customMiddleware:
+=======
+specVersion: "4.0"
+metadata:
+  name: com.bosch.rb1m.sd.sd_subcontr
+type: application
+framework:
+  name: SAPUI5
+  version: 1.120.25
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ui.fl
+    - name: sap.f
+    - name: sap.ui.comp
+    - name: sap.ui.generic.app
+    - name: sap.ui.table
+    - name: sap.ushell
+    - name: themelib_sap_bluecrystal
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /sap
+            url: http://a1m-https-sso:21
+            client: '011'
+            destination: A1M
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata4/rb1m/sd_bi_subcon_process/srvd_a2x/rb1m/sd_srv_subcon_v4/0001
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+            resolveExternalServiceReferences: true
+        annotations: []
+>>>>>>> a18df50 (first 1 commit)
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:
@@ -23,6 +66,7 @@ server:
     - name: fiori-tools-preview
       afterMiddleware: fiori-tools-appreload
       configuration:
+<<<<<<< HEAD
         flp:
           theme: sap_horizon
     - name: fiori-tools-proxy
@@ -52,3 +96,12 @@ server:
             mockdataPath: ./webapp/localService/mainService/data
             generateMockData: true
         annotations: []
+=======
+        component: com.bosch.rb1m.sd.sd_subcontr
+        ui5Theme: sap_horizon
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+>>>>>>> a18df50 (first 1 commit)
