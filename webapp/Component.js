@@ -24,7 +24,7 @@ sap.ui.define([
              // get setting default values
            
             this.setModel(models.creatStartUpParameters(), "startupParameters");
-            this.oComponentData = this.getComponentData().startupParameters;
+            const oStartup = (this.getComponentData() || {}).startupParameters;
             var  startupParameters = {
                     ShippingPoint: "",
                     Plant: "",
@@ -34,37 +34,37 @@ sap.ui.define([
                     _navURL:""
                 };
 
-              if(this.oComponentData){
-                if(this.oComponentData.ShippingPoint)
+              if(oStartup){
+                if(oStartup.ShippingPoint)
                 {
-                    if(this.oComponentData.ShippingPoint[0]){
-                          startupParameters.ShippingPoint = this.oComponentData.ShippingPoint[0]; 
+                    if(oStartup.ShippingPoint[0]){
+                          startupParameters.ShippingPoint = oStartup.ShippingPoint[0]; 
                     }  
                 }
-                 if(this.oComponentData.Plant)
+                 if(oStartup.Plant)
                 {
-                    if(this.oComponentData.Plant[0]){
-                         startupParameters.Plant = this.oComponentData.Plant[0]; 
+                    if(oStartup.Plant[0]){
+                         startupParameters.Plant = oStartup.Plant[0]; 
                     }  
                 }  
-               if(this.oComponentData.Supplier)
+               if(oStartup.Supplier)
                 {
-                    if(this.oComponentData.Supplier[0]){
-                       startupParameters.Supplier = this.oComponentData.Supplier[0]; 
+                    if(oStartup.Supplier[0]){
+                       startupParameters.Supplier = oStartup.Supplier[0]; 
                     }  
                 }    
                 
-                if(this.oComponentData.Warehouse)
+                if(oStartup.Warehouse)
                 {
-                    if(this.oComponentData.Warehouse[0]){
-                      startupParameters.Warehouse = this.oComponentData.Warehouse[0]; 
+                    if(oStartup.Warehouse[0]){
+                      startupParameters.Warehouse = oStartup.Warehouse[0]; 
                     }  
                 }
                 //Material
-                if(this.oComponentData.Material)
+                if(oStartup.Material)
                 {
-                    if(this.oComponentData.Material[0]){
-                        startupParameters.Material = this.oComponentData.Material[0]; 
+                    if(oStartup.Material[0]){
+                        startupParameters.Material = oStartup.Material[0]; 
                     }  
                 }
                 
