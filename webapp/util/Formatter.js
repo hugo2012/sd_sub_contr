@@ -291,9 +291,9 @@ sap.ui.define([
         },
         fnFormatStringDateTime: function (e) {
             if (e) {
-                var t = /(\d{2})\.(\d{2})\.(\d{4})/;
-                var a = new Date(e.replace(t, "$3-$2-$1"));
-                return a
+                // Local date: an ISO string would be read as UTC and shift by a day west of Greenwich
+                var t = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(e);
+                return t ? new Date(Number(t[3]), Number(t[2]) - 1, Number(t[1])) : new Date(NaN);
             }
         },
         fnRemoveArrDuplicates: function (e) {
@@ -308,20 +308,8 @@ sap.ui.define([
             return t
         },
         isDateValid: function (e) {
-            let t = /^\d{2}([.])\d{2}\1\d{4}$/;
-            if (!isNaN(new Date(e))) {
-                if (e.match(t)) {
-                    return true
-                } else {
-                    return false
-                }
-            } else {
-                if (e.match(t)) {
-                    return true
-                } else {
-                    return false
-                }
-            }
+            // Round trip, so that days which do not exist (31.02.) are refused and not rolled over
+            return !!e && this.fnFormatDateUI5Display(this.fnFormatStringDateTime(e)) === e;
         },
         onValidateEmail: function (e) {
             var t = e.getSource();

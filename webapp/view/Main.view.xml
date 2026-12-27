@@ -107,6 +107,10 @@ height="100%"
 						   valueHelpRequest="onValueHelpRequestAuto"
 						   change="onInputChange">
 						</MultiInput>
+						<Label id="lbl_pre_fill_delQuantity" text="{i18n>lbl_pre_fill_delQuantity}" labelFor="idcb_pre_fill_delQuantity"/>
+						<CheckBox id="idcb_pre_fill_delQuantity" select="onFilterCheckBoxSelect"/>
+						<Label id="lbl_componentwithStock" text="{i18n>lbl_componentwithStock}" labelFor="idcb_componentwithStock"/>
+						<CheckBox id="idcb_componentwithStock" select="onFilterCheckBoxSelect"/>
 					</layout:content>
 				</layout:SimpleForm>
 			</VBox>

@@ -16,97 +16,31 @@ sap.ui.define([
             this.oInput_Vendor = this.getView().byId("idip_vendor");
             this.oInput_Vendor.setValue("");
             this.oInput_Vendor.removeAllTokens();
-            this.oInput_Vendor.addValidator(function (args) {
-                var text = args.text;
-                var text1 = "*" + args.text + "*";
-                return new Token({ key: text, text: text1 }).data("range", {
-                    "include": true,
-                    "operation": sap.ui.model.FilterOperator.Contains,
-                    "keyField": "VendorID",
-                    "value1": text,
-                    "value2": ""
-                });
-
-            });
+            this.oInput_Vendor.addValidator(this.fnCreateFilterToken.bind(this, "VendorID"));
             this.oPur_Order = this.getView().byId("idip_purchase_oder");
             this.oPur_Order.setValue("");
             this.oPur_Order.removeAllTokens();
-            this.oPur_Order.addValidator(function (args) {
-                var text = args.text;
-                var text1 = "*" + args.text + "*";
-                return new Token({ key: text, text: text1 }).data("range", {
-                    "include": true,
-                    "operation": sap.ui.model.FilterOperator.Contains,
-                    "keyField": "PurcOrdId",
-                    "value1": text,
-                    "value2": ""
-                });
-
-            });
+            this.oPur_Order.addValidator(this.fnCreateFilterToken.bind(this, "PurcOrdId"));
 
             this.oStor_Type = this.getView().byId("idip_storage_type");
             this.oStor_Type.setValue("");
             this.oStor_Type.removeAllTokens();
-            this.oStor_Type.addValidator(function (args) {
-                var text = args.text;
-                var text1 = "*" + args.text + "*";
-                return new Token({ key: text, text: text1 }).data("range", {
-                    "include": true,
-                    "operation": sap.ui.model.FilterOperator.Contains,
-                    "keyField": "StorTypId",
-                    "value1": text,
-                    "value2": ""
-                });
-
-            });
+            this.oStor_Type.addValidator(this.fnCreateFilterToken.bind(this, "StorTypId"));
 
             this.oStor_Bin = this.getView().byId("idip_storage_bin");
             this.oStor_Bin.setValue("");
             this.oStor_Bin.removeAllTokens();
-            this.oStor_Bin.addValidator(function (args) {
-                var text = args.text;
-                var text1 = "*" + args.text + "*";
-                return new Token({ key: text, text: text1 }).data("range", {
-                    "include": true,
-                    "operation": sap.ui.model.FilterOperator.Contains,
-                    "keyField": "StorBinId",
-                    "value1": text,
-                    "value2": ""
-                });
-
-            });
+            this.oStor_Bin.addValidator(this.fnCreateFilterToken.bind(this, "StorBinId"));
 
             this.oAssemb_Prod = this.getView().byId("idip_assembly_prod");
             this.oAssemb_Prod.setValue("");
             this.oAssemb_Prod.removeAllTokens();
-            this.oAssemb_Prod.addValidator(function (args) {
-                var text = args.text;
-                var text1 = "*" + args.text + "*";
-                return new Token({ key: text, text: text1 }).data("range", {
-                    "include": true,
-                    "operation": sap.ui.model.FilterOperator.Contains,
-                    "keyField": "AssePrdId",
-                    "value1": text,
-                    "value2": ""
-                });
-
-            });
+            this.oAssemb_Prod.addValidator(this.fnCreateFilterToken.bind(this, "AssePrdId"));
 
             this.oComponent = this.getView().byId("idip_component");
             this.oComponent.setValue("");
             this.oComponent.removeAllTokens();
-            this.oComponent.addValidator(function (args) {
-                var text = args.text;
-                var text1 = "*" + args.text + "*";
-                return new Token({ key: text, text: text1 }).data("range", {
-                    "include": true,
-                    "operation": sap.ui.model.FilterOperator.Contains,
-                    "keyField": "CompoId",
-                    "value1": text,
-                    "value2": ""
-                });
-
-            });
+            this.oComponent.addValidator(this.fnCreateFilterToken.bind(this, "CompoId"));
 
             this._o_IDMultiInputReqDate = this.getView().byId("iddate_req_date");
             var D = this.getView().byId("iddate_req_date");
@@ -514,41 +448,39 @@ sap.ui.define([
             oFilterCondData.componentstock = Formatter._fnConvertTruefale(this.byId("idcb_componentwithStock").getSelected());
             return oFilterCondData;
         },
+        /**
+         * Validator for typed values: "*" is a wildcard, anything else is an exact value.
+         * Upper case, because EQ is case-sensitive in the backend and these keys are stored in upper case.
+         */
+        fnCreateFilterToken: function (sKeyField, oArgs) {
+            const sValue = oArgs.text.trim().toUpperCase();
+            return new Token({ key: sValue, text: sValue }).data("range", {
+                "include": true,
+                "operation": sValue.includes("*") ? sap.ui.model.FilterOperator.Contains : sap.ui.model.FilterOperator.EQ,
+                "keyField": sKeyField,
+                "value1": sValue,
+                "value2": ""
+            });
+        },
+        onFilterCheckBoxSelect: function () {
+            this._oVM.setModified(true);
+        },
         fnGetFilterTokens: function (oControl, _keyField) {
             var aTokens = oControl.getTokens();
             var arrSelection = [];
             for (let i = 0; i < aTokens.length; i++) {
                 let oToken = aTokens[i];
-                let _valLow = "";
-                // arrFilter = new Array();
-                if (oToken.data("range")) {
-                    let oRange = oToken.data("range");
-                    if (oRange.value1.includes("*") == true) {
-                        _valLow = oRange.value1;
-                    }
-                    else {
-                        _valLow = "*" + oRange.value1 + "*";
-                    }
-                    var _oRow1 = {
-                        "MainIndex": 0,
-                        "SoIndex": 0,
-                        "Sign": "I",
-                        "Optio": "CP",
-                        "Low": _valLow,
-                        "High": ""
-                    };
-
-                } else {
-                    var _oRow1 = {
-                        "MainIndex": 0,
-                        "SoIndex": 0,
-                        "Sign": "I",
-                        "Optio": "EQ",
-                        "Low": oToken.getKey(),
-                        "High": ""
-                    };
-                }
-                arrSelection.push(_oRow1);
+                let oRange = oToken.data("range");
+                let _valLow = oRange ? oRange.value1 : oToken.getKey();
+                arrSelection.push({
+                    "MainIndex": 0,
+                    "SoIndex": 0,
+                    "Sign": "I",
+                    // Pattern search only when the user entered a wildcard
+                    "Optio": _valLow.includes("*") ? "CP" : "EQ",
+                    "Low": _valLow,
+                    "High": ""
+                });
             }
             return arrSelection;
         },
@@ -1152,7 +1084,7 @@ sap.ui.define([
 
                                 }).data("range", {
                                     "include": true,
-                                    "operation": sap.ui.model.FilterOperator.Contains,
+                                    "operation": sap.ui.model.FilterOperator.EQ,
                                     "keyField": "",
                                     "value1": selectedRow[i][arrCols["Field1"]],
                                     "value2": ""
@@ -1312,7 +1244,7 @@ sap.ui.define([
                     a.forEach(oToken => {
                         var oToken1 = new Token({ key: oToken.Low, text: oToken.Low }).data("range", {
                             include: true,
-                            operation: sap.ui.model.FilterOperator.Contains,
+                            operation: oToken.Optio === "EQ" ? sap.ui.model.FilterOperator.EQ : sap.ui.model.FilterOperator.Contains,
                             keyField: "",
                             value1: oToken.Low,
                             value2: oToken.High
@@ -1336,10 +1268,10 @@ sap.ui.define([
                 if (a.length > 0) {
                     a.forEach(oToken => {
                         let _lowDate = oToken.Low.substring(1, 11);
-                        let t = new Date(_lowDate);
+                        let t = new Date(_lowDate + "T00:00:00") /* local, not UTC */;
                         let n = Formatter.fnFormatDateUI5Display(t);
                         let _highDate = oToken.High.substring(1, 11);
-                        let r = new Date(_highDate);
+                        let r = new Date(_highDate + "T00:00:00");
                         let i = Formatter.fnFormatDateUI5Display(r);
 
                         var u = "";
