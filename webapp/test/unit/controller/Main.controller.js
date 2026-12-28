@@ -15,27 +15,43 @@ sap.ui.define([
 
 	QUnit.module("Main filter tokens");
 
+	// Calls the method on the prototype, without a view
+	function call(sMethod) {
+		return Controller.prototype[sMethod].apply(Controller.prototype, Array.prototype.slice.call(arguments, 1));
+	}
+
+	function getTexts(aTokens) {
+		return aTokens.map(function (oToken) { return oToken.getText(); });
+	}
+
 	function getSelection(aTokens) {
-		return Controller.prototype.fnGetFilterTokens({ getTokens: function () { return aTokens; } }).map(function (oRow) {
+		return call("fnGetFilterTokens", { getTokens: function () { return aTokens; } }).map(function (oRow) {
 			return oRow.Optio + " " + oRow.Low;
 		});
 	}
 
-	QUnit.test("Exact values are sent as EQ, wildcards as CP", function (assert) {
-		var fnToken = Controller.prototype.fnCreateFilterToken;
-		assert.deepEqual(getSelection([
-			fnToken("VendorID", { text: "100" }),
-			fnToken("VendorID", { text: "10*" }),
-			fnToken("CompoId", { text: " f00b.v02.859 " })
-		]), ["EQ 100", "CP 10*", "EQ F00B.V02.859"]);
+	QUnit.test("Typed values are shown and sent as a pattern", function (assert) {
+		var aTokens = ["14483", "10*", " f00b.v02.859 "].map(function (sText) {
+			return call("fnCreateFilterToken", "VendorID", { text: sText });
+		});
+		assert.deepEqual(getTexts(aTokens), ["*14483*", "10*", "*F00B.V02.859*"]);
+		assert.deepEqual(getSelection(aTokens), ["CP *14483*", "CP 10*", "CP *F00B.V02.859*"]);
 	});
 
-	QUnit.test("A saved variant keeps exact values and wildcards", function (assert) {
+	QUnit.test("Saved views are restored as a pattern, also those saved with an exact value", function (assert) {
 		var aRestored;
-		Controller.prototype.fnSetDefaultArrayTokenValues([
-			{ Optio: "EQ", Low: "100", High: "" }, { Optio: "CP", Low: "*200*", High: "" }
+		call("fnSetDefaultArrayTokenValues", [
+			{ Optio: "EQ", Low: "14483", High: "" }, { Optio: "CP", Low: "*200*", High: "" }
 		], { setTokens: function (a) { aRestored = a; } });
-		assert.deepEqual(getSelection(aRestored), ["EQ 100", "CP *200*"]);
+		assert.deepEqual(getTexts(aRestored), ["*14483*", "*200*"]);
+		assert.deepEqual(getSelection(aRestored), ["CP *14483*", "CP *200*"]);
+	});
+
+	QUnit.test("A value from the launchpad becomes a pattern", function (assert) {
+		var aTokens;
+		call("fnSetDefaultTokenValue", "14483", { setTokens: function (a) { aTokens = a; } });
+		assert.deepEqual(getTexts(aTokens), ["*14483*"]);
+		assert.deepEqual(getSelection(aTokens), ["CP *14483*"]);
 	});
 
 });

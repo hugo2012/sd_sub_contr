@@ -530,18 +530,22 @@ sap.ui.define([
             return oFilterCondData;
         },
         /**
-         * Validator for typed values: "*" is a wildcard, anything else is an exact value.
-         * Upper case, because EQ is case-sensitive in the backend and these keys are stored in upper case.
+         * Token for a search value, shown and sent as a pattern: 14483 becomes *14483*.
+         * SAP stores numbers with leading zeros, so an exact search for 14483 finds nothing.
+         * A value with an own "*" stays as the user entered it.
          */
         fnCreateFilterToken: function (sKeyField, oArgs) {
             const sValue = oArgs.text.trim().toUpperCase();
-            return new Token({ key: sValue, text: sValue }).data("range", {
+            return new Token({ key: sValue, text: this.fnGetPattern(sValue) }).data("range", {
                 "include": true,
-                "operation": sValue.includes("*") ? sap.ui.model.FilterOperator.Contains : sap.ui.model.FilterOperator.EQ,
+                "operation": sap.ui.model.FilterOperator.Contains,
                 "keyField": sKeyField,
                 "value1": sValue,
                 "value2": ""
             });
+        },
+        fnGetPattern: function (sValue) {
+            return sValue.includes("*") ? sValue : "*" + sValue + "*";
         },
         fnGetFilterTokens: function (oControl, _keyField) {
             var aTokens = oControl.getTokens();
@@ -554,9 +558,8 @@ sap.ui.define([
                         "MainIndex": 0,
                         "SoIndex": 0,
                         "Sign": "I",
-                    // Pattern search only when the user entered a wildcard
-                    "Optio": _valLow.includes("*") ? "CP" : "EQ",
-                        "Low": _valLow,
+                        "Optio": "CP",
+                        "Low": this.fnGetPattern(_valLow),
                         "High": ""
                 });
             }
@@ -1155,18 +1158,7 @@ sap.ui.define([
                     let aTokens = [];
                     for (var i = 0; i < selectedRow.length; i++) {
                         if (selectedRow[i]) {
-                            var oToken1 = new Token(
-                                {
-                                    key: selectedRow[i][arrCols["Field1"]],
-                                    text: selectedRow[i][arrCols["Field1"]]
-
-                                }).data("range", {
-                                    "include": true,
-                                    "operation": sap.ui.model.FilterOperator.EQ,
-                                    "keyField": "",
-                                    "value1": selectedRow[i][arrCols["Field1"]],
-                                    "value2": ""
-                                });
+                            var oToken1 = this.fnCreateFilterToken("", { text: selectedRow[i][arrCols["Field1"]] });
                             aTokens.push(oToken1);
                         }
                     }
@@ -1302,7 +1294,7 @@ sap.ui.define([
             if (a) {
                 if (a.length > 0) {
                     let aTokens = [];
-                    var oToken1 = new Token({ key: a, text: a });
+                    var oToken1 = this.fnCreateFilterToken("", { text: a });
                     aTokens.push(oToken1);
                     o.setTokens(aTokens);
                 }
@@ -1320,13 +1312,7 @@ sap.ui.define([
             if (a) {
                 if (a.length > 0) {
                     a.forEach(oToken => {
-                        var oToken1 = new Token({ key: oToken.Low, text: oToken.Low }).data("range", {
-                            include: true,
-                            operation: oToken.Optio === "EQ" ? sap.ui.model.FilterOperator.EQ : sap.ui.model.FilterOperator.Contains,
-                            keyField: "",
-                            value1: oToken.Low,
-                            value2: oToken.High
-                        });
+                        var oToken1 = this.fnCreateFilterToken("", { text: oToken.Low });
                         aTokens.push(oToken1);
                     });
 
