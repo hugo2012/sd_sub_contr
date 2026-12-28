@@ -75,178 +75,80 @@ sap.ui.define([
 		/* Lifecycle / Initialization                                  */
 		/* =========================================================== */
 
-		constructor: function (oTable, aColumnConfig, avariants, sDefaultVariant) {
+		constructor: function (oTable, aColumnConfig) {
 			this._oTable = oTable;
 			this._aColumnConfig = aColumnConfig || [];
+			this._aDefaultColumns = [];
 			this._stateModel = new JSONModel({
 				columns: [],
 				filter: [],
 				sort: []
 			});
-			// set data for this._stateModel
-			this._initDefaultState();
-			var oPersoData = {};
-			var _configCols = this._stateModel.getProperty("/columns");
-			var _varColumns = avariants.state.Columns || [];
-
-			_configCols.forEach(function (oConfigCol) {
-				// Find the matching column configuration in the variant array by ID/Key
-				var oMatchedVarCol = _varColumns.find(function (oVarCol) {
-					return oVarCol.id === oConfigCol.id || oVarCol.key === oConfigCol.key;
-				});
-
-				if (oMatchedVarCol) {
-					// Set visibility based on the variant state property
-					oConfigCol.visible = oMatchedVarCol.visible;
-				} else {
-					// Fallback if column is not found in variant state (e.g., set to false or keep default)
-					oConfigCol.visible = false; 
-				}
-			});
-
-			// Notify the model that data has updated so the view refreshes
-			//this._stateModel.setProperty("/columns", _configCols);
-			if(avariants.state)
-			{
-				oPersoData = {
-                    aColumns: _configCols || [],
-                    aFilters: avariants.state.Filters || [],
-                    aSorters: avariants.state.Sorters || []
-                };
-			}
-			else{
-				oPersoData = {
-                    aColumns: [],
-                    aFilters:  [],
-                    aSorters: []
-                };
-			}		
-			
-			this._stateModel.setProperty("/columns", oPersoData.aColumns);
-			this._stateModel.setProperty("/filter", oPersoData.aFilters);
-			this._stateModel.setProperty("/sort", oPersoData.aSorters);
-
 			this._variantModel = new JSONModel({
-				variants: avariants,
-				selected: sDefaultVariant || "Default",
+				variants: [],
+				selected: "Default",
 				newVariantName: "",
 				setAsDefault: false
 			});
 			this._oDialog = null;
 			this._oVariantDialog = null;
 			this._oPersonalizationContainer = null; // Container Reference
-			this._sContainerKey = "sdsubcntr_cockpit_alv";//"SUBCON_ALV_APP_VARIANTS"; // Unique app container key
-			
-			
-			this._initPersonalizationService(sDefaultVariant);
 		},
 		/**
-		 * Sets and applies personalization state down into the helper's models
-		 * @param {object} oPersoData Personalization state object containing columns, filters, or sorters
+		 * Reads the configured columns as they are in the table now, so that columns which the user
+		 * dragged or resized there are included.
 		 */
-		setPersonalizationData: function (oPersoData) {
-			if (!oPersoData) {
-				return;
-			}
+		_readColumnsFromTable: function () {
+			return this._oTable.getColumns().reduce((aColumns, oCol) => {
+				const oConfig = this._aColumnConfig.find(oEntry => oEntry.key === oCol.data("p13nKey"));
+				if (oConfig) {
+					aColumns.push({
+						key: oConfig.key,
+						label: oConfig.label || oConfig.key,
+						visible: oCol.getVisible(),
+						order: aColumns.length,
+						width: oCol.getWidth()
+					});
+				}
+				return aColumns;
+			}, []);
+		},
+		/**
+		 * Remembers the current columns as the "Standard" layout. Call it after the columns were created.
+		 */
+		setDefaultsFromTable: function () {
+			this._aDefaultColumns = this._readColumnsFromTable();
+		},
+		/**
+		 * @returns {object} the layout on the screen, in the format of a saved variant
+		 */
+		getLayout: function () {
+			return JSON.parse(JSON.stringify({
+				Columns: this._readColumnsFromTable(),
+				Filters: this._stateModel.getProperty("/filter"),
+				Sorters: this._stateModel.getProperty("/sort")
+			}));
+		},
+		/**
+		 * Applies a saved layout to the table.
+		 * @param {object} [oLayout] result of getLayout; the "Standard" layout if it is missing
+		 */
+		setLayout: function (oLayout) {
+			const oState = JSON.parse(JSON.stringify(oLayout || {}));
+			const aSaved = (oState.Columns || []).filter(oCol => this._aDefaultColumns.some(oDefault => oDefault.key === oCol.key));
+			// Columns that are newer than the saved layout follow at the end
+			const aMissing = this._aDefaultColumns.filter(oDefault => !aSaved.some(oCol => oCol.key === oDefault.key));
 
-			// 1. Update columns state using 'aColumns' from the screenshot
-			if (oPersoData.aColumns) {
-				const aCurrentColumns = this._stateModel.getProperty("/columns") || [];
-				const aUpdatedColumns = aCurrentColumns.map(function (col) {
-					const oSavedCol = oPersoData.aColumns.find(sc => sc.key === col.key || sc.id === col.key);
-					if (oSavedCol) {
-						col.visible = oSavedCol.visible;
-						if (oSavedCol.width) { col.width = oSavedCol.width; }
-					}
-					return col;
-				});
-					/* var _configCols = this._aColumnConfig;
-					var _varColumns = avariants.state.Columns || [];
-
-					_configCols.forEach(function (oConfigCol) {
-						// Find the matching column configuration in the variant array by ID/Key
-						var oMatchedVarCol = _varColumns.find(function (oVarCol) {
-							return oVarCol.id === oConfigCol.id || oVarCol.key === oConfigCol.key;
-						});
-
-						if (oMatchedVarCol) {
-							// Set visibility based on the variant state property
-							oConfigCol.visible = oMatchedVarCol.visible;
-						} else {
-							// Fallback if column is not found in variant state (e.g., set to false or keep default)
-							oConfigCol.visible = false; 
-						}
-					}); */
-				this._stateModel.setProperty("/columns", aUpdatedColumns);
-
-			}
-
-			// 2. Update filters & sorters state using 'aFilters' and 'aSorters'
-			if (oPersoData.aFilters) {
-				this._stateModel.setProperty("/filter", oPersoData.aFilters);
-			}
-			if (oPersoData.aSorters) {
-				this._stateModel.setProperty("/sort", oPersoData.aSorters);
-			}
-
-			this._stateModel.refresh(true);
+			this._stateModel.setData({
+				columns: aSaved.concat(aMissing).map(oCol => Object.assign({},
+					this._aDefaultColumns.find(oDefault => oDefault.key === oCol.key), oCol)),
+				filter: oState.Filters || [],
+				sort: oState.Sorters || []
+			});
 			this._applyStateToUI5Table();
 		},
 		_initDefaultState: function () {
-			if (!this._aColumnConfig || this._aColumnConfig.length === 0) {
-				return;
-			}
-			const aColumns = this._aColumnConfig.map((oCol, iIndex) => ({
-				key: oCol.key,
-				label: oCol.label || oCol.key,
-				visible: oCol.visible !== undefined ? oCol.visible : true,
-				order: oCol.order !== undefined ? oCol.order : iIndex,
-				width: oCol.width !== undefined ? oCol.width : "5rem",
-				selected: oCol.selected !== undefined ? oCol.selected : true
-			}));
-			this._stateModel.setProperty("/columns", aColumns);
-		},
-
-		/**
-		 * Initializes Fiori Standard Personalization Container Asynchronously
-		 */
-		_initPersonalizationService: function (sDefaultVariantKey ) {
-			//this._sDefaultVarKey = sDefaultVariantKey;
-			this.fetchVariantsFromBackend(sDefaultVariantKey);
-			// var that = this;
-			// /* const oPersService = await sap.ushell.Container.getServiceAsync("Personalization");
-            // this._oPersonalizationContainer =  await new Promise((fnResolve, fnReject) => {
-            //     const oConfig = {
-            //         keyCategory: oPersService.constants.keyCategory.FIXED_KEY,
-            //         writeFrequency: oPersService.constants.writeFrequency.LOW,
-            //         clientStorageAllowed: true
-            //     };
-            //     //SUBCON_ALV_APP_VARIANTS - sdsubcntr_cockpit_alv
-            //     oPersService.getPersonalizationContainer("sdsubcntr_cockpit_alv ", oConfig)
-            //         .done(fnResolve)
-            //         .fail(fnReject);
-            // }); */
-
-			// if (sap.ushell && sap.ushell.Container && sap.ushell.Container.getServiceAsync) {
-			// 	sap.ushell.Container.getServiceAsync("Personalization")
-			// 		.then(function (oPersoService) {
-						
-			// 			// Open or create a container for this table component
-			// 			return oPersoService.getPersonalizationContainer(this._sContainerKey, {
-			// 				validity: Infinity
-			// 			});
-			// 		}.bind(this))
-			// 		.then(function (oContainer) {
-			// 			this._oPersonalizationContainer = oContainer;
-			// 			// Automatically fetch existing variants once container loaded
-			// 			this.fetchVariantsFromBackend(that._sDefaultVarKey);
-			// 		}.bind(this))
-			// 		.catch(function (oError) {
-			// 			Log.error("Failed to initialize Fiori Personalization Service Container: " + oError);
-			// 		});
-			// } else {
-			// 	Log.warning("UShell Container Services are unavailable. Running in standalone fallback.");
-			// } 
+			this._stateModel.setProperty("/columns", JSON.parse(JSON.stringify(this._aDefaultColumns)));
 		},
 
 		/* =========================================================== */
@@ -260,12 +162,9 @@ sap.ui.define([
 				this._oDialog.setModel(this._variantModel, "variant");
 			}
 
-			if (!this._stateModel.getProperty("/filter")) {
-				this._stateModel.setProperty("/filter", []);
-			}
-			if (!this._stateModel.getProperty("/sort")) {
-				this._stateModel.setProperty("/sort", []);
-			}
+			this._stateModel.setProperty("/columns", this._readColumnsFromTable());
+			// Restored in afterClose, unless the user presses "Apply"
+			this._sStateBeforeDialog = JSON.stringify(this._stateModel.getData());
 
 			if (this._oTabBar) {
 				if (sSelectedTabKey) {
@@ -292,6 +191,11 @@ sap.ui.define([
 				contentHeight: "450px",
 				draggable: true,
 				content: [this._oTabBar],
+				afterClose: () => {
+					if (this._sStateBeforeDialog) {
+						this._stateModel.setData(JSON.parse(this._sStateBeforeDialog));
+					}
+				},
 				buttons: [
 					new Button({
 						text: "Manage Layout",
@@ -304,7 +208,7 @@ sap.ui.define([
 						text: "Apply",
 						type: "Emphasized",
 						press: () => {
-
+							this._sStateBeforeDialog = null;
 							this._applyStateToUI5Table();
 							this._oDialog.close();
 						}
@@ -1062,21 +966,13 @@ sap.ui.define([
 		/* =========================================================== */
 
 		_applyStateToUI5Table: function () {
-			//debugger;		
 			const oTable = this._oTable;
 			const aColumnsState = this._stateModel.getProperty("/columns") || [];
-
-			oTable.getColumns().forEach(oCol => oCol.setVisible(false));
 
 			aColumnsState.forEach((oColState, iIndex) => {
 				const oTargetCol = oTable.getColumns().find(oCol => oCol.data("p13nKey") === oColState.key);
 				if (oTargetCol) {
-					const bSystemCol = ["IsMain", "RootId", "ParentId", "MainIndex"].includes(oColState.key);
-					if (bSystemCol) {
-						oTargetCol.setVisible(false);
-					} else {
-						oTargetCol.setVisible(oColState.visible);
-					}
+					oTargetCol.setVisible(oColState.visible);
 
 					if (oColState.width) {
 						oTargetCol.setWidth(oColState.width);
@@ -1100,15 +996,7 @@ sap.ui.define([
 			}
 
 			if (oController && typeof oController.onTablePersoApplyRules === "function") {
-				if(!this._stateModel.getProperty("/variants")){
-					oController._applyVariant(this._stateModel.getProperty("/variants"));			
-					//oController.onTablePersoApplyRules(aFilters, aSorters);
-				}
-				else{
-					oController._applyVariant(this._stateModel.getProperty("/variants"));
-					oController.onTablePersoApplyRules(aFilters, aSorters);
-				}
-				
+				oController.onTablePersoApplyRules(aFilters, aSorters);
 			} else {
 				Log.warning("TablePersoHelper: Target controller callback 'onTablePersoApplyRules' could not be resolved.");
 			}

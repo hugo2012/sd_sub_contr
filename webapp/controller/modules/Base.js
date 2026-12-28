@@ -2,8 +2,10 @@ sap.ui.define([
 	"sap/ui/core/mvc/Controller",
 	"../../service/Service",
 	"sap/m/MessageBox",
-	"sap/ui/core/routing/History"
-], function (Controller, Service, MessageBox, History) {
+	"sap/ui/core/routing/History",
+	"sap/m/MessageToast",
+	"sap/base/Log"
+], function (Controller, Service, MessageBox, History, MessageToast, Log) {
 	"use strict";
 	let _oService = Service; // Service is shared between all controllers
 	let _oRouteCallBack = {};
@@ -19,6 +21,35 @@ sap.ui.define([
 
 		getRouter: function () {
 			return this.getOwnerComponent().getRouter();
+		},
+		/**
+		 * Opens a personalization container of the launchpad.
+		 * @returns {Promise<object|null>} null if there is no launchpad, for example with index.html
+		 */
+		loadPersContainer: async function (sKey) {
+			try {
+				const oPersService = await sap.ushell.Container.getServiceAsync("Personalization");
+				return await new Promise((fnResolve, fnReject) => {
+					oPersService.getPersonalizationContainer(sKey, {
+						keyCategory: oPersService.constants.keyCategory.FIXED_KEY,
+						writeFrequency: oPersService.constants.writeFrequency.LOW,
+						clientStorageAllowed: true
+					}).done(fnResolve).fail(fnReject);
+				});
+			} catch (oError) {
+				Log.warning("Personalization is not available, views cannot be saved", oError);
+				return null;
+			}
+		},
+		saveVariants: async function (oContainer, aVariants) {
+			if (!oContainer) {
+				MessageToast.show(this.getResourceBundle().getText("dialog.warning.variant.notsaved"));
+				return;
+			}
+			oContainer.setItemValue("variants", aVariants);
+			await new Promise((fnResolve, fnReject) => {
+				oContainer.save().done(fnResolve).fail(fnReject);
+			});
 		},
 		/*
 			Set root view busy
