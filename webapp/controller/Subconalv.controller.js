@@ -120,11 +120,12 @@ sap.ui.define([
                         var sErrorMsg = this.getResourceBundle().getText("dialog.error.nodata.found");
                         this._fnHandleErrorExe(sErrorMsg);
                     }
-                   //this.fnCreateMockData();
+                  // this.fnCreateMockData();
                 }.bind(this),
                 function (oError) {
                     this.setBusy(false);
                     this._fnHandleErrorExe(oError.error.message);
+                    this.fnCreateMockData();
                 }.bind(this)
             );
         },
